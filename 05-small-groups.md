@@ -52,10 +52,10 @@ gap> SmallGroupsInformation(64);
   IdSmallGroup is available for this size.
 
 gap> G:=SmallGroup(64,2);
-
-gap> AllSmallGroups(Size,64,NilpotencyClassOfGroup,5);
-[  ,  ,
-   ]
+<pc group of size 64 with 6 generators>
+gap> AllSmallGroups(Size, 64, NilpotencyClassOfGroup, 5);
+[ <pc group of size 64 with 6 generators>, <pc group of size 64 with 6 generators>,
+  <pc group of size 64 with 6 generators> ]
 gap> List(last,IdGroup);
 [ [ 64, 52 ], [ 64, 53 ], [ 64, 54 ] ]
 ```
@@ -404,19 +404,19 @@ end;
 виводом, перемикаючи рівень деталізації для `InfoSmallGroupsSearch`:
 
 ```output
-gap> TestOneOrderVariadic(IsIntegerAverageOrder,24);
+gap> TestOneOrderVariadic(TestOneGroup,24);
 fail
 gap> SetInfoLevel( InfoSmallGroupsSearch, 1 );
-gap> TestOneOrderVariadic(IsIntegerAverageOrder,24);
+gap> TestOneOrderVariadic(TestOneGroup,24);
 #I  Checking groups 1 ... 15 of order 24
 #I  Search completed - no counterexample discovered
 fail
-gap> TestOneOrderVariadic(IsIntegerAverageOrder,357);
+gap> TestOneOrderVariadic(TestOneGroup,357);
 #I  Checking groups 1 ... 2 of order 357
 #I  Discovered counterexample: SmallGroup( 357, 1 )
 [ 357, 1 ]
 gap> SetInfoLevel( InfoSmallGroupsSearch, 0);
-gap> TestOneOrderVariadic(IsIntegerAverageOrder,357);
+gap> TestOneOrderVariadic(TestOneGroup,357);
 [ 357, 1 ]
 ```
 
@@ -432,7 +432,7 @@ gap> SetInfoLevel( InfoSmallGroupsSearch, 0);
 gap> res:=[];;
 gap> for n in [1..360] do
 >      if not IsPrimePowerInt(n) then
->        t := TestOneOrderVariadic( IsIntegerAverageOrder,n,1,NrSmallGroups(n) );
+>        t := TestOneOrderVariadic( TestOneGroup, n, 1, NrSmallGroups(n) );
 >        if t <> fail then
 >          Add(res,t);
 >        fi;
