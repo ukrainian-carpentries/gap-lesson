@@ -1,38 +1,39 @@
 ---
-title: Атрибути та методи
+title: Attributes and Methods
 teaching: 40
 exercises: 10
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Оголошення атрибута
-- Встановлення методу
-- Розуміння вибору методу
-- Використання інструментів для налагодження
+- Declaring an attribute
+- Installing a method
+- Understanding method selection
+- Using debugging tools
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- Як зберігати інформацію в об’єктах GAP?
+- How to record information in GAP objects
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Яка функція швидше?
+## Which function is faster?
 
-Спробуйте багаторазово обчислити `AvgOrdOfGroup(M11)` та `AvgOrdOfCollection(M11)`,
-і порівняти час виконання. Зробіть це для нової копії `M11` і для тієї, для якої
-цей параметр щойно було обчислено. Що ви помітили?
+Try to repeatedly calculate `AvgOrdOfGroup(M11)` and `AvgOrdOfCollection(M11)`
+and compare runtimes. Do this for a new copy of `M11` and for the one for which
+this parameter has already been observed. What do you observe?
+
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Звичайно, для будь-якої даної групи середній порядок її елементів потрібно
-обчислити лише один раз, оскільки наступного разу повертається те ж саме значення.
-Однак, як ми бачимо з часу виконання нижче, кожен новий виклик `AvgOrdOfGroup`
-повторюватиме те саме обчислення знову, дещо змінюючи час виконання:
+Of course, for any given group the average order of its elements needs to
+be calculated only once, as the next time it will return the same value.
+However, as we see from the runtimes below, each new call of `AvgOrdOfGroup`
+will repeat the same computation again, with slightly varying runtime:
 
 ```gap
 A:=AlternatingGroup(10);
@@ -53,14 +54,16 @@ AvgOrdOfCollection(A); time; AvgOrdOfCollection(A); time;
 8118
 ```
 
-В останньому прикладі група ми не
-створили іншу копію `AlternatingGroup(10)`, але результат
-обчислення не було збережено в `A`.
+In the last example, the group in question was the same -- we haven't
+constructed another copy of `AlternatingGroup(10)`; however, the result
+of the calculation was not stored in `A`.
 
-Якщо потрібно повторно використати це значення, одним із варіантів може бути збереження його в деякій
-змінній, але тоді потрібно бути обережними щодо зіставлення таких змінних
-із відповідними групами, і код може стати досить заплутаним і нечитабельним. З іншого боку, в GAP є таке поняття як _атрибут_ --
-структура даних, яка використовується для накопичення інформації, яку об’єкт "дізнається про себе протягом свого життя" (learns about itself during its lifetime). Розгляньмо наступний приклад:
+If you need to reuse this value, one option could be to store it in some
+variable, but then you should be careful about matching such variables
+with corresponding groups, and the code could become quite convoluted
+and unreadable. On the other hand, GAP has the notion of an *attribute* -- a
+data structure that is used to accumulate information that an object learns about itself
+during its lifetime. Consider the following example:
 
 ```gap
 G:=Group([ (1,2,3,4,5,6,7,8,9,10,11), (3,7,11,8)(4,10,5,6) ]);
@@ -75,7 +78,9 @@ Group([ (1,2,3,4,5,6,7,8,9,10,11), (3,7,11,8)(4,10,5,6) ])
 0
 ```
 
-У цьому випадку група `G` має 10 класів спряженості, і знадобилося 39 мілісекунд, щоб їх отримати під час першого виклику. Другий виклик миттєво повертає результат, оскільки він був збережений в `G`, саме тому, що `NrConjugacyClasses` є атрибутом:
+In this case, the group `G` has 10 conjugacy classes, and it took 39 ms to
+establish that in the first call. The second call has zero cost since the
+result was stored in `G`, since `NrConjugacyClasses` is an attribute:
 
 ```gap
 NrConjugacyClasses;
@@ -85,21 +90,25 @@ NrConjugacyClasses;
 <Attribute "NrConjugacyClasses">
 ```
 
-Наша наступна задача — навчитися створювати власні атрибути.
+Our goal is now to learn how to create own attributes.
 
-Оскільки у нас вже є функція `AvgOrdOfCollection`, що виконує необхідне обчислення, то найпростішим способом перетворити її
-на атрибут є наступний:
+Since we already have a function `AvgOrdOfCollection` which
+does the calculation, the simplest way to turn it into
+an attribute is as follows:
 
 ```gap
 AverageOrder := NewAttribute("AverageOrder", IsCollection);
 InstallMethod( AverageOrder, "for a collection", [IsCollection], AvgOrdOfCollection);
 ```
 
-У цьому прикладі спочатку ми оголосили атрибут `AverageOrder` для
-об’єктів у категорії `IsCollection`, а потім встановили функцію
-`AvgOrdOfCollection` як метод для цього атрибута. Замість функції `AvgOrdOfCollection`, тепер ми можемо викликати `AverageOrder`.
+In this example, first we declared an attribute `AverageOrder` for
+objects in the category `IsCollection`, and then installed the function
+`AvgOrdOfCollection` as a method for this attribute. Instead of calling
+the function `AvgOrdOfCollection`, we may now call `AverageOrder`.
 
-Далі, ми можемо перевірити, що наступні виклики `AverageOrder` з тим самим аргументом виконуються без додаткових витрат часу. У цьому прикладі час виконання скорочується з 16 секунд до нуля:
+Now we may check that subsequent calls of `AverageOrder` with the same argument
+are performed at zero cost. In this example the time is reduced from more than
+16 seconds to zero:
 
 ```gap
 S:=SymmetricGroup(10);; AverageOrder(S); time; AverageOrder(S); time;
@@ -112,24 +121,29 @@ S:=SymmetricGroup(10);; AverageOrder(S); time; AverageOrder(S); time;
 0
 ```
 
-Ви можете запитати, чому ми оголосили операцію для колекції, а не лише
-для групи, і чому ми встановили неефективний метод `AvgOrdOfCollection`.
-Зрештою, ми вже маємо набагато ефективнішу функцію `AvgOrdOfGroup`.
+You may wonder why we have declared the operation for a collection and not only
+for a group, and why we have installed the inefficient `AvgOrdOfCollection`.
+After all, we have already developed the much more efficient `AvgOrdOfGroup`.
 
-Уявіть, що ми хочемо мати можливість обчислити середній порядок
-як для групи, так і для списку, який складається з об’єктів, що мають мультиплікативний
-порядок. Можна мати окрему функцію для кожного випадку, наприклад, як ми маємо зараз. Щоб зробити код більш універсальним, до нього можна додати перевірку типу обʼєкту, що розглядається, для виклику відповідної функції. Це може
-швидко стати складним, якщо у вас є кілька різних функцій для різних
-типів об’єктів. Натомість _атрибути_ — це групи функцій, які називаються _методами_, а _вибір методу_ в GAP знайде найефективніший метод на основі типів усіх аргументів.
+Imagine that you would like to be able to compute an average order
+both for a group and for a list which consists of objects having a multiplicative
+order. You may have a special function for each case, as we have. If it
+could happen that you don't know in advance the type of the object in question,
+you may add checks into the code and dispatch to a suitable function. This could
+quickly become complicated if you have several different functions for various
+types of objects. Instead of that, attributes are bunches of functions, called
+*methods*, and GAP's *method selection* will choose the most efficient method
+based on the type of all arguments.
 
-Щоб проілюструвати це, зараз встановимо метод для атрибуту `AverageOrder` для групи:
+To illustrate this, we will now install a method for `AverageOrder` for a group:
 
 ```gap
 InstallMethod( AverageOrder, [IsGroup], AvgOrdOfGroup);
 ```
 
-Якщо застосувати це до групи, для якої `AverageOrder` вже обчислено, нічого
-не зміниться, оскільки GAP використовуватиме вже збережене значення. Однак для новоствореної групи буде викликатися цей новий метод:
+If you apply it to a group whose `AverageOrder` has already been computed, nothing
+will happen, since GAP will use the stored value. However, for a newly created group,
+this new method will be called:
 
 ```gap
 S:=SymmetricGroup(10);; AverageOrder(S); time; AverageOrder(S); time;
@@ -144,26 +158,30 @@ S:=SymmetricGroup(10);; AverageOrder(S); time; AverageOrder(S); time;
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Як зрозуміти, який метод викликається
+## Which method is being called
 
-- Спробуйте викликати `AverageOrder` для колекції, яка не є групою
-  (список елементів групи та/або клас спряжених елементів групи).
+- Try to call `AverageOrder` for a collection which is not a group
+  (a list of group elements and/or a conjugacy class of group elements).
 
-- Побачити, який метод викликається, можна за допомогою функції `TraceMethods`.
+- Debugging tools like `TraceMethods` may help you see which method is
+  being called.
 
-- Функція `ApplicableMethod` в комбінації з `PageSource` може вказати на конкретні рядки у вихідному коді разом з коментарями.
+- `ApplicableMethod` in combination with `PageSource` may point you to
+  the source code with all the comments.
+
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Спеціальним видом атрибуту є _властивість_ (_property_), тобто атрибут із булевим значенням. Властивість можна створити, використовуючи `NewProperty`:
+A *property* is a boolean-valued attribute. It can be created using `NewProperty`
 
 ```gap
 IsIntegerAverageOrder := NewProperty("IsIntegerAverageOrder", IsCollection);
 ```
 
-Далі, встановимо метод для `IsIntegerAverageOrder` для колекції.
-Зауважимо, що не обовʼязково спочатку створювати
-функцію, а потім встановлювати її як метод. Замість цього, нову функцію можна вказати як аргумент під час встановлення методу:
+Now we will install a method for `IsIntegerAverageOrder` for a collection.
+Observe that it is never necessary to create
+a function first and then install it as a method. The following method installation
+instead creates a new function as one of its arguments:
 
 ```gap
 InstallMethod( IsIntegerAverageOrder,
@@ -173,20 +191,24 @@ InstallMethod( IsIntegerAverageOrder,
 );
 ```
 
-Зауважте, що `AverageOrder` є атрибутом, і саме це забезпечить вибір оптимального методу.
+Note that because `AverageOrder` is an attribute it will take care of the selection of
+the most suitable method.
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Чи буває, що прийнятного методу взагалі не існує?
+## Does such a method always exist?
 
-Так. У такому разі буде видано помилку "No-method-found". Це особливий вид помилки, який можна дослідити за допомогою таких інструментів як `ShowArguments`, `ShowDetails`, `ShowMethods` та `ShowOtherMethods`.
+No. "No-method-found" is a special kind of error, and there are tools to
+investigate such errors: see `?ShowArguments`, `?ShowDetails`, `?ShowMethods`
+and `?ShowOtherMethods`.
+
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Наступні обчислення показують, що незважаючи на швидке обчислення
-середнього порядку для великих груп перестановок за допомогою класів спряжених
-елементів, для pc груп із бібліотеки Small Groups Library прямий перебір їх елементів
-працює швидше, ніж обчислення класів спряженості:
+The following calculation shows that despite our success with calculating
+the average order for large permutation groups via conjugacy classes of
+elements, for pc groups from the Small Groups Library it could be faster
+to iterate over their elements than to calculate conjugacy classes:
 
 ```gap
 l:=List([1..1000],i->SmallGroup(1536,i));; List(l,AvgOrdOfGroup);;time;
@@ -206,22 +228,23 @@ l:=List([1..1000],i->SmallGroup(1536,i));; List(l,AvgOrdOfCollection);;time;
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Без паніки!
+## Don't panic!
 
-- Установіть метод для `IsPcGroup`, який перебирає елементи групи
-  замість знаходження її класів спряженості.
+- Install a method for `IsPcGroup` that iterates over the group elements
+  instead of calculations its conjugacy classes.
 
-- Оцініть практичні межі можливостей цього методу.  Чи можна знайти приклад
-  pc групи, де перебір елементів повільніший, ніж обчислення класів спряженості?
+- Estimate practical boundaries of its feasibility. Can you find an example
+  of a pc group where iterating is slower than calculating conjugacy classes?
+
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- _Позиційні_ об'єкти можуть накопичувати інформацію про себе "протягом життя".
-- Це означає, що наступного разу збережену інформацію можна буде отримати без жодних витрат часу.
-- _Методи_ — це групи функцій. _Вибір методів_ визначить найефективніший метод на основі типів всіх аргументів.
-- 'Метод не знайдено' — це особливий вид помилки з корисними інструментами налагодження, які допомагають її зрозуміти.
+- *Positional* objects may accumulate information about themselves during their lifetime.
+- This means that next time the stored information may be retrieved at zero cost.
+- *Methods* are bunches of functions; GAP's *method selection* will choose the most efficient method based on the type of all arguments.
+- 'No-method-found' is a special kind of error with useful debugging tools helping to understand it.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 

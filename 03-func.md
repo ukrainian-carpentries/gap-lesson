@@ -1,29 +1,29 @@
 ---
-title: Функції в GAP
+title: Functions in GAP
 teaching: 40
 exercises: 15
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Використання командного рядка для прототипування
-- Створення функцій
-- Завантаження GAP-коду з файлу
+- Using command line for prototyping
+- Creating functions
+- Reading GAP code from a file
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- Функції як спосіб повторного використання коду
+- Functions as a way of code re-use
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Нагадаємо наше завдання: для скінченної групи _G_ ми хотіли б обчислити
-середній порядок її елементів (тобто суму порядків її елементів,
-поділену на порядок групи).
+Just to remind us of our task: for a finite group *G*, we would like to calculate
+the average order of its elements (that is, the sum of the orders of its elements
+divided by the order of the group).
 
-Ми почнемо з прямого підходу, перебираючи
-всі елементи групи, з якою ми працюємо:
+We begin with a very straightforward approach, iterating
+over all elements of the group in question:
 
 ```gap
 S:=SymmetricGroup(10);
@@ -52,9 +52,9 @@ sum/Size(S);
 39020911/3628800
 ```
 
-Тепер припустимо, що ми хочемо зберегти цей фрагмент коду GAP і пізніше
-повторити ці обчислення для деяких інших груп. Ми навіть можемо переформатувати цей код,
-щоб помістити в один рядок, і використати крапку з комою двічі, щоб не виводити на екран значення змінної `sum`:
+Now assume that we would like to save this fragment of GAP code and later
+repeat this calculation for some other groups. We may even reformat it to fit
+it into one line and use a double semicolon to suppress the output of `sum`:
 
 ```gap
 sum:=0;; for g in S do sum := sum + Order(g); od; sum/Size(S);
@@ -64,10 +64,10 @@ sum:=0;; for g in S do sum := sum + Order(g); od; sum/Size(S);
 39020911/3628800
 ```
 
-Тепер ми можемо легко скопіювати та вставити його в командний рядок GAP наступного разу, коли він нам знадобиться.
-Але тут ми бачимо першу незручність: код очікує, що група, про яку йде мова,
-має бути збережена в змінній `S`, тому або ми повинні визначати `S` знов кожного
-разу, або редагувати код, використовуючи іншу змінну:
+Now we may easily copy and paste it into the GAP session the next time we need it.
+But here we see the first inconvenience: the code expects that the group in question
+must be stored in a variable named `S`, so either we have to reset `S` each
+time, or we need to edit the code:
 
 ```gap
 S:=AlternatingGroup(10);
@@ -87,27 +87,34 @@ sum:=0;; for g in S do sum := sum + Order(g); od; sum/Size(S);
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Це працює лише для швидкого прототипування
+## This works only for rapid prototyping
 
-- можна випадково скопіювати та вставити лише частину коду, і тоді неповне введення може призвести до повідомлення про помилку;
-- ще небезпечніше: можна забути повторно встановити `sum` на нуль перед новим
-  обчисленням і отримати неправильні результати;
-- група, яка розглядається, може зберігатися в іншій змінній, і тому код
-  доведеться змінити;
-- **останнє, але не менш важливе:** коли код GAP вставляється в інтерпретатор командного рядка, він виконується рядок за рядком. Якщо у вас є довгий файл із багатьма командами, а синтаксична помилка міститься в рядку _N_, про цю помилку буде повідомлено лише тоді, коли GAP завершить
-  виконання всіх попередніх рядків, а це може зайняти досить багато часу.
+- one could accidentally copy and paste only a part of the code, and
+  incomplete input may trigger a break loop;
+- even more dangerous: one could forget to reset `sum` to zero prior to the new
+  calculation and obtain incorrect results;
+- the group in question may have a different variable name, so the code will
+  have to be changed;
+- **last, but not least:** when GAP code is pasted into the interpreter, it is evaluated line
+  by line. If you have a long file with many commands, and a syntax error is
+  in line *N*, this error will be reported only when GAP completes
+  the evaluation of all preceding lines, and that might be quite time-consuming.
+
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Ось чому нам потрібно надати нашому коду GAP більше структури, організувавши його
-у функції:
+That is why we need to give our GAP code more structure by organising it
+into functions:
 
-- функції спочатку читаються та аналізуються, а їх фактичне виконання відбувається пізніше під час їх виклику;
-- будь-які **синтаксичні** помилки будуть виявлені на етапі аналізу, а не під час виклику;
-- функції можуть мати локальні змінні, і це запобігає випадковому перезапису змінних у разі повторного використання тієї самої назви змінної для зберігання чогось іншого поза межами функції.
+- functions are parsed first and may be called later;
+- any **syntax** errors will be detected in the parsing stage, and not at the time
+  of the call;
+- functions may have local variables, and this prevents them
+  being accidentally overwritten just because of reusing the same name of the
+  variable to store something else.
 
-Наступна функція приймає аргумент `G` і обчислює середній порядок
-елементів з групи `G`:
+The following function takes an argument `G` and computes the average order
+of its elements:
 
 ```gap
 AvgOrdOfGroup := function(G)
@@ -124,7 +131,7 @@ end;
 function( G ) ... end
 ```
 
-Тепер ми можемо застосувати цю функцію до іншої групи, вказуючи групу як аргумент:
+Now we can apply it to another group, passing the group as an argument:
 
 ```gap
 A:=AlternatingGroup(10); AvgOrdOfGroup(A); time;
@@ -136,15 +143,16 @@ Alt( [ 1 .. 10 ] )
 837
 ```
 
-Наведений вище приклад також демонструє використання `time`. Ця змінна зберігає в мілісекундах час, який процесор витратив на виконання останньої команди.
+The example above also demonstrates `time` -- this is the variable which stores
+the CPU time in milliseconds spent by the last command.
 
-Тепер ми можемо створювати нові групи та повторно використовувати `AvgOrdOfGroup` для обчислення середнього
-порядку їхніх елементів у тому самому сеансі роботи з GAP. Наша наступна мета — зберегти цю функцію для
-її використання у майбутньому.
+Thus, we may now create new groups and reuse `AvgOrdOfGroup` to calculate the average
+order of their elements in the same GAP session. Our next goal is to make it
+reusable for calculations in future sessions.
 
-Використовуючи текстовий редактор (наприклад, той, з яким ви, можливо, працювали на попередніх
-уроках Software Carpentry), створіть текстовий файл під назвою `avgord.g`, що містить
-наступний код функції та коментарі (хороший шанс звернути увагу на коментування коду):
+Using a text editor (for example, the one that you may have used for previous
+Software Carpentry lessons), create a text file called `avgord.g` containing
+the following function code and comments (a good chance to practise using them!):
 
 ```gap
 #####################################################################
@@ -165,7 +173,7 @@ return sum/Size(G);
 end;
 ```
 
-Далі, почніть новий сеанс роботи з GAP і створіть іншу групу, наприклад, `MathieuGroup(11)`:
+Now start a new GAP session and create another group, for example `MathieuGroup(11)`:
 
 ```gap
 M11:=MathieuGroup(11);
@@ -175,8 +183,8 @@ M11:=MathieuGroup(11);
 Group([ (1,2,3,4,5,6,7,8,9,10,11), (3,7,11,8)(4,10,5,6) ])
 ```
 
-Очевидно, що функція `AvgOrdOfGroup` невизначена в цьому сеансі, тому спроба
-викликати її призведе до помилки:
+Clearly, `AvgOrdOfGroup` is not defined in this session, so an attempt to
+call this function results in an error:
 
 ```gap
 AvgOrdOfGroup(M11);
@@ -187,14 +195,15 @@ Error, Variable: 'AvgOrdOfGroup' must have a value
 not in any function at line 2 of *stdin*
 ```
 
-Щоб ця функція була доступною, її потрібно спочатку завантажити за допомогою функції `Read`. Нижче
-ми припускаємо, що файл `avgord.g` знаходиться в поточному каталозі, тому шлях до нього не потрібно вказувати.
+To be available, it should first be loaded using the function `Read`. Below
+we assume that the file is in the current directory, so no path is needed.
 
 ```gap
 Read("avgord.g");
 ```
 
-Це завантажує у GAP код з файлу, і тепер функцію `AvgOrdOfGroup` можна використовувати:
+This loads the file into GAP, and the function `AvgOrdOfGroup` is now
+available:
 
 ```gap
 AvgOrdOfGroup(M11);
@@ -204,33 +213,34 @@ AvgOrdOfGroup(M11);
 53131/7920
 ```
 
-У цьому прикладі ми навмисно розпочали новий сеанс GAP для того, щоб було зрозуміло,
-що функція `AvgOrdOfGroup` не існувала до виклику `Read` і була завантажена
-з файлу. Однак файл із такою функцією можна прочитати кілька разів
-під час одного сеансу GAP (пізніше ви побачите випадки, коли повторне читання
-файлу є складнішим). Повторний виклик `Read` виконує весь код у файлі, що зчитується. Якщо код функції було змінено і
-в ньому немає помилок (але, можливо, є попередження), функція буде
-перезаписана. **Ніколи не ігноруйте попередження!**
+In this example of using `Read`, a new GAP session was started to make it clear
+that `AvgOrdOfGroup` did not exist before the call of `Read` and was loaded
+from the file. However, a file with a function like this could be read multiple
+times in the same GAP session (later you will see cases when re-reading a
+file is more complicated). Calling `Read` again executes all code in the file
+being read. This means that if the code of the function has been modified, and
+it has no errors (but possibly has warnings), the function will be
+overwritten. **Never ignore the warnings!**
 
-Наприклад, давайте відредагуємо файл і замінимо рядок
+For example, let us edit the file and replace the line
 
 ```gap
 return sum/Size(G);
 ```
 
-рядком із навмисною синтаксичною помилкою:
+by the line with a deliberate syntax error:
 
 ```gap
 return Float(sum/Size(G);
 ```
 
-Тепер прочитайте цей файл
+Now read this file with
 
 ```gap
 Read("avgord.g");
 ```
 
-та зверніть увагу на повідомлення про помилку:
+and you will see an error message:
 
 ```error
 Syntax error: ) expected in avgord.g line 7
@@ -238,8 +248,8 @@ return Float(sum/Size(G);
                         ^
 ```
 
-Оскільки сталася помилка, функція `AvgOrdOfGroup` у нашому сеансі не була
-перевизначена та залишається без змін:
+Since there was an error, the `AvgOrdOfGroup` function in our session was not
+redefined, and remains the same as last time it was successfully read:
 
 ```gap
 Print(AvgOrdOfGroup);
@@ -254,7 +264,8 @@ function ( G )
 end
 ```
 
-Тепер виправте помилку, додавши відсутню закриваючу дужку, прочитайте файл ще раз і повторно обчисліть середній порядок елемента для групи `M11`:
+Now correct the error by adding the missing closing bracket,
+read the file again and recalculate the average order of an element for `M11`:
 
 ```gap
 Read("avgord.g");
@@ -265,11 +276,11 @@ AvgOrdOfGroup(M11);
 6.70846
 ```
 
-Далі, давайте розглянемо приклад _попередження_. Оскільки це лише попередження, читання коду
-призведе до перевизначення функції, і це може призвести до несподіваного результату. Щоб побачити, що
-може статися, спочатку відредагуйте файл, щоб відкотити зміни в типі
-результату (тобто, щоб повертати раціональне значення замість числа з плаваючою комою), а потім закоментуйте
-два рядки наступним чином:
+Now let's see an example of a *warning*. Since it is only a warning, it will
+redefine the function, and this may cause some unexpected result. To see what
+could happen, first edit the file to roll back the change in the type of the
+result (so it will return a rational instead of a float), and then comment
+out two lines as follows:
 
 ```gap
 AvgOrdOfGroup := function(G)
@@ -282,7 +293,7 @@ return sum/Size(G);
 end;
 ```
 
-Коли ви прочитаєте файл, то побачите попередження:
+Now, when you read the file, you will see warnings:
 
 ```gap
 Read("avgord.g");
@@ -303,16 +314,17 @@ return sum/Size(G);
           ^
 ```
 
-Ці попередження означають, що `g` та `sum` не оголошено як `local` (локальні)
-змінні. Тому GAP очікує, що вони будуть глобальними змінними
-під час виклику функції. Оскільки вони не існували під час виклику `Read`, то
-відображалося попередження. Однак, якби ці змінні вже існували
-на цей момент, то попередження не було б, і будь-який виклик `AvgOrdOfGroup`
-перезаписав би їх! Це показує, наскільки важливим є
-оголошення локальних змінних. Давайте розберемося трохи детальніше,
-що сталося.
+These warnings mean that because `g` and `sum` are not declared as `local`
+variables, GAP will expect them to be global variables at the time when
+the function will be called. Because they did not exist when `Read`
+was called, a warning was displayed. However, if they happened to exist
+by that time, there would be no warning, and any call to `AvgOrdOfGroup` would
+overwrite them! This shows how important it is to
+declare local variables. Let us investigate what happened in slightly
+more detail:
 
-Тепер функцію перевизначено (як ми бачимо з її виводу, або можемо перевірити за допомогою `PageSource(AvgOrdOfGroup)`, що також відображатиме будь-які коментарі, якщо вони присутні у коді функції у файлі):
+The function is now redefined, as we can see from its output (or can
+inspect with `PageSource(AvgOrdOfGroup)` which will also display any comments):
 
 ```gap
 Print(AvgOrdOfGroup);
@@ -327,7 +339,7 @@ function ( G )
 end
 ```
 
-але спроба викликати цю функції призводить до помилки:
+but an attempt to run it results in a break loop:
 
 ```gap
 AvgOrdOfGroup(M11);
@@ -342,9 +354,9 @@ you can 'return;' after assigning a value
 brk>
 ```
 
-Це стан, у якому GAP виводить запрошення `brk>`. У ньому ви можете, наприклад, перевірити поточні значення змінних, щоб краще зрозуміти помилку. Щоб вийти з цього стану до головної сесії GAP треба ввести команду `quit;`.
+which you can exit using `quit;`.
 
-Те, що відбувається далі, демонструє, як все може піти не так:
+What happens next demonstrates how things may go wrong:
 
 ```gap
 sum:=2^64; g:=[1];
@@ -372,9 +384,9 @@ sum; g;
 (1,2)(3,10,5,6,8,9)(4,7,11)
 ```
 
-Перш ніж перейти до наступного епізоду, будь ласка,
-скасуйте останню зміну, розкоментувавши два рядки з коментарями, щоб
-у вас знову була коректна версія `AvgOrdOfGroup` у файлі `avgord.g`:
+Now, before reading the next part of the lesson, please
+revert the last change by uncommenting the two commented lines, so that
+you have initial version of `AvgOrdOfGroup` in the file `avgord.g` again:
 
 ```gap
 AvgOrdOfGroup := function(G)
@@ -389,20 +401,21 @@ end;
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Шляхи
+## Paths
 
-- Важливо знати, як вказувати шляхи до файлів у всіх операційних
-  системах і де знайти свій домашній і поточний каталог.
+- It is important to know how to specify paths to files in all operating
+  systems and where to find your home and current directory.
 
-- Корисно знати, що завершення шляху та імені файлу активується натисканням клавіші `Esc` два або чотири рази.
+- It is useful to know that path and filename completion is activated by
+  pressing Esc two or four times.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Командний рядок добре підходить для прототипування; функції підходять для повторюваних дій.
-- Інформативні назви функцій і коментарі зроблять код більш читабельним для вас та інших.
-- Уникайте неоголошених локальних змінних!
+- Command line is good for prototyping; functions are good for repeated calculations.
+- Informative function names and comments will make code more readable to your future self and to others.
+- Beware of undeclared local variables!
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 

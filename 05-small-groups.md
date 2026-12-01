@@ -1,33 +1,36 @@
 ---
-title: Пошук груп малих порядків
+title: Small groups search
 teaching: 40
 exercises: 15
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Використання бібліотеки груп малих порядків (Small Groups Library)
-- Створення взаємоповʼязаних функцій
+- Using the Small Groups Library
+- Designing a system of functions to fit together
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- Модульне програмування
-- Пошук прикладів та контрприкладів серед груп заданого порядку
+- Modular programming: putting functions together
+- How to check some conjecture for all groups of a given order
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-У цьому розділі ми знайдемо нетривіальні групи з цікавою
-властивістю, а саме, коли середній порядок елементів групи є цілим числом.
+In this section, we wish to discover some non-trivial groups with an interesting
+property: namely, that the average order of their elements is an integer.
 
-Дистрибутив GAP включає різноманітні бібліотеки даних (щоб їх знайти, наприклад, введіть слово "library" у рядок пошуку у [переліку пакетів, що розповсюджуються з GAP](https://www.gap-system.org/packages/)).
-Однією з них є бібліотека груп малих порядків ([Small Groups Library](https://www.gap-system.org/Packages/sgl.html)) Ганса Ульріха Беше, Беттіни Айк та Імонна О'Брайена.
+The GAP distribution includes a number of data libraries
+(for example, search for the word "library" in the
+[list of packages distributed with GAP](https://www.gap-system.org/packages/)).
+One of them is the [Small Groups Library](https://gap-packages.github.io/smallgrp/) by
+Hans Ulrich Besche, Bettina Eick and Eamonn O'Brien.
 
-Бібліотека Small Groups Library надає інструментарій для визначення того, яка інформація
-у ній зберігається, і надсилання запитів для пошуку груп з потрібними
-властивостями. Основними функціями для запиту інформації є `SmallGroup`, `AllSmallGroups`,
-`NrSmallGroups`, `SmallGroupsInformation` та `IdGroup`, наприклад:
+This library provides various utilities to determine which information
+is stored there and submit queries to search for groups with desired
+properties. The key functions are `SmallGroup`, `AllSmallGroups`,
+`NrSmallGroups`, `SmallGroupsInformation` and `IdGroup`. For example:
 
 ```output
 gap> NrSmallGroups(64);
@@ -53,20 +56,21 @@ gap> SmallGroupsInformation(64);
 
 gap> G:=SmallGroup(64,2);
 <pc group of size 64 with 6 generators>
-gap> AllSmallGroups(Size, 64, NilpotencyClassOfGroup, 5);
+gap> AllSmallGroups(Size,64,NilpotencyClassOfGroup,5);
 [ <pc group of size 64 with 6 generators>, <pc group of size 64 with 6 generators>,
   <pc group of size 64 with 6 generators> ]
 gap> List(last,IdGroup);
 [ [ 64, 52 ], [ 64, 53 ], [ 64, 54 ] ]
 ```
 
-Ми хотіли б використати нашу функцію для перевірки властивостей деяких груп. Створимо цю функцію, використовуючи вбудовану нотацію для функцій з одним аргументом:
+We would like to use our own testing function, which we will create here,
+using inline notation (available for one-argument functions):
 
 ```gap
 TestOneGroup := G -> IsInt( AvgOrdOfGroup(G) );
 ```
 
-Далі, спробуйте, наприклад,
+Now try, for example
 
 ```gap
 List([TrivialGroup(),Group((1,2))],TestOneGroup);
@@ -86,15 +90,18 @@ gap> AllSmallGroups(Size,24,TestOneGroup,true);
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Тут починається модульне програмування
+## Modular programming begins here
 
-Чому повертати логічні значення краще, ніж просто друкувати інформацію чи повертати рядок, наприклад, `"YES"`?
+Why is returning booleans a good design decision for such functions,
+instead of just printing information or returning a string such as `"YES"` ?
+
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Наведемо простий приклад функції, яка перевіряє всі групи заданого порядку.
-Ми створюємо одну групу на кожній ітерації, перевіряємо потрібну властивість та повертаємо ідентифікатор цієї групи, як тільки буде знайдено приклад. Якщо приклад не знайдено, функція повертає `fail`, що є особливим типом
-логічної змінної в GAP.
+This is a simple example of a function which tests all groups of a given order.
+It creates one group at a time, checks the desired property, and returns as soon
+as an example is discovered. Otherwise it returns `fail` which is a special kind
+of boolean variable in GAP.
 
 ```gap
 TestOneOrderEasy := function(n)
@@ -108,7 +115,7 @@ return fail;
 end;
 ```
 
-Наприклад,
+For example,
 
 ```gap
 TestOneOrderEasy(1);
@@ -128,17 +135,20 @@ fail
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## `AllSmallGroups` не вистачає пам'яті - що робити?
+## `AllSmallGroups` runs out of memory -- what to do?
 
-- Використовуйте цикл, як показано у функції вище, щоб створювати тільки одну групу на кожній ітерації
-- Використовуйте функцію `IdsOfAllSmallGroups`, яка приймає ті самі аргументи, що й `AllSmallGroups`, але повертає ідентифікатори груп замість самих груп.
+- Use iteration over `[1..NrSmallGroups(n)]` as shown in the function above
+- Use `IdsOfAllSmallGroups` which accepts same arguments as `AllSmallGroups`
+  but returns ids instead of groups.
+
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Перебір елементів зі списку `[1..NrSmallGroups(n)]` дає більше гнучкості, якщо вам потрібно
-більш детально контролювати хід обчислення. Наприклад, наступна версія
-нашої функції друкує додаткову інформацію про номер
-групи, що розглядається. Ця версія також сприймає функцію для перевірки однієї групи як аргумент (як ви думаєте, чому це краще?).
+Iterating over `[1..NrSmallGroups(n)]` gives you more flexibility if you need
+more control over the progress of calculation. For example, the next version
+of our testing function prints additional information about the number of the
+group being tested. It also supplies the testing function as an argument (why do
+you think this is better?).
 
 ```gap
 TestOneOrder := function(f,n)
@@ -156,22 +166,22 @@ return fail;
 end;
 ```
 
-Наприклад,
+For example,
 
 ```gap
 TestOneOrder(TestOneGroup,64);
 ```
 
-відображає лічильник ітерацій під час обчислення, а потім повертає `fail`:
+will display a changing counter during calculation and then return `fail`:
 
 ```output
 64:267/267
 fail
 ```
 
-Наступним кроком є інтеграція `TestOneOrder` у функцію, яка перевірить
-усі порядки від 2 до `n` і зупиниться, щойно знайде приклад
-групи, середній порядок елемента якої є цілим числом:
+The next step is to integrate `TestOneOrder` into a function which will test
+all orders from 2 to `n` and stop as soon as it finds an example of a
+group with the average order of an element being an integer:
 
 ```gap
 TestAllOrders:=function(f,n)
@@ -186,7 +196,7 @@ return fail;
 end;
 ```
 
-Ми бачимо, що існує така група порядку 105:
+It reports that there is such a group of order 105:
 
 ```gap
 TestAllOrders(TestOneGroup,128);
@@ -212,20 +222,21 @@ TestAllOrders(TestOneGroup,128);
 [ 105, 1 ]
 ```
 
-Щоб дослідити цю групу, ми можемо отримати її `StructureDescription` (див.
-[документацію](https://www.gap-system.org/Manuals/doc/ref/chap39.html#X87BF1B887C91CA2E)
-для пояснення нотації, яку використано у `StructureDescription`):
+To explore it further, we can get its `StructureDescription` (see
+[documentation](https://docs.gap-system.org/doc/ref/chap39.html#X87BF1B887C91CA2E)
+for the explanation of the notation it uses):
 
 ```gap
 G:=SmallGroup(105,1); AvgOrdOfGroup(G); StructureDescription(G);
 ```
 
 ```output
+<pc group of size 105 with 3 generators>
 17
 "C5 x (C7 : C3)"
 ```
 
-а потім перетворити її на скінченно представлену групу, щоб побачити її твірні та співвідношення:
+and then convert it to a finitely presented group to see its generators and relators:
 
 ```gap
 H:=SimplifiedFpGroup(Image(IsomorphismFpGroup(G)));
@@ -233,12 +244,13 @@ RelatorsOfFpGroup(H);
 ```
 
 ```output
+<fp group on the generators [ F1, F2, F3 ]>
 [ F1^3, F2^-1*F1^-1*F2*F1, F3^-1*F2^-1*F3*F2, F3^-1*F1^-1*F3*F1*F3^-1, F2^5,
-F3^7 ]
+  F3^7 ]
 ```
 
-Тепер ми розглянемо "більші" групи, починаючи з порядку 106 (але спочатку перевіримо,
-що інша група порядку 105 не має такої властивості)
+Now we want to try larger groups, starting from order 106 (we check that
+the other group of order 105 possesses no such property)
 
 ```gap
 List(AllSmallGroups(105),AvgOrdOfGroup);
@@ -248,8 +260,8 @@ List(AllSmallGroups(105),AvgOrdOfGroup);
 [ 17, 301/5 ]
 ```
 
-Щоб уникнути зайвих обчислень, додамо додатковий аргумент, який визначає порядок груп,
-з якого потрібно починати:
+With a little modification, we add an extra argument specifying the order from
+which to start:
 
 ```gap
 TestRangeOfOrders:=function(f,n1,n2)
@@ -264,27 +276,32 @@ return fail;
 end;
 ```
 
-Але тепер ми викликаємо
+But now we call it with
 
 ```gap
 TestRangeOfOrders(TestOneGroup,106,256);
 ```
 
-і виявляємо, що тестування 2328 груп порядку 128 і додатково 56092
-груп порядку 256 вже займає занадто багато часу.
+and discover that testing 2328 groups of order 128 and additionally 56092 groups
+of order 256 already takes too long.
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Без паніки!
+## Don't panic!
 
-Ви можете перервати роботу GAP, натиснувши Ctrl-C один раз. Після цього GAP виведе запрошення `brk>`. Ви можете перевірити поточні значення змінних, щоб краще зрозуміти контекст виконання. Для того, щоб вийти до головної сесії GAP, треба ввести `quit;` (стережіться натискання Ctrl-C двічі протягом секунди – це повністю завершить сеанс GAP).
+You can interrupt GAP by pressing Ctrl-C once. After that, GAP will enter
+a break loop, designated by the break prompt `brk>`. You can leave it by
+typing `quit;` (beware of pressing Ctrl-C twice within a second -- that will
+terminate GAP session completely).
+
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Це ще одна ситуація, коли теоретичні знання допомагають набагато більше,
-ніж підхід "грубої сили". Якщо група є _p_\-групою, то порядок кожного
-класу спряженості нетотожного елемента групи ділиться на _p_.
-Отже, середній порядок елемента групи не може бути цілим числом. Тому _p_\-групи можна не розглядати. Нова версія коду має такий вигляд:
+This is another situation where theoretical knowledge helps much more than the
+brute-force approach. If the group is a *p*\-group, then the order of each
+conjugacy class of a non-identity element of the group is divisible by *p*;
+therefore, the average order of a group element may not be an integer. Therefore,
+*p*\-groups can be excluded from calculation. So, the new version of the code is
 
 ```gap
 TestRangeOfOrders:=function(f,n1,n2)
@@ -301,7 +318,7 @@ return fail;
 end;
 ```
 
-Тепер ми можемо знайти групу порядку 357 з тією ж властивістю:
+and using it we are able to discover a group of order 357 with the same property:
 
 ```gap
 gap> TestRangeOfOrders(TestOneGroup,106,512);
@@ -321,16 +338,21 @@ gap> TestRangeOfOrders(TestOneGroup,106,512);
 [ 357, 1 ]
 ```
 
-Наступна функція демонструє ще більшу гнучкість: вона є варіативною, тобто
-вона приймати два або більше аргументів, перші два з яких будуть зберігатися у змінних `f` та `n`, а решта аргументів буде доступна у списку `r`
-(що позначається трьома крапками `...` після `r`). Перший аргумент —
-функція перевірки однієї групи, другий — порядок груп для перевірки, третій і четвертий —
-номери першої та останньої груп цього порядку, які потрібно
-перевірити. За замовчуванням останні два аргументи дорівнюють 1 та `NrSmallGroups(n)`, відповідно. Ця функція також показує, як перевірити вхідні дані
-та створювати зручні повідомлення про помилки у випадку неприпустимих аргументів.
+The next function shows even further flexibility: it is variadic, i.e.
+it may accept two or more arguments, the first two of which will be assigned to
+the variables `f` and `n`, and the rest of which will be available in the list `r`
+(this is indicated by `...` after `r`). The first argument is the testing
+function, the second is the order to check, and the third and the fourth
+are the numbers of the first and last groups of this order that should be
+checked. By default, the last two are equal to 1 and `NrSmallGroups(n)`
+respectively. This function also shows how to validate the input and
+produce user-friendly error messages in case of invalid arguments.
 
-Крім того, ця функція демонструє, як використовувати повідомлення `Info`,
-які можна вмикати та вимикати, встановивши відповідний рівень `Info`. Проблема, яку ми намагаємось вирішити, полягає в тому, щоб мати можливість легко перемикати рівні деталізації виводу замість того, щоб окремо "закоментовувати" та "розкоментовувати" кожний рядок з командою `Print`. Це досягається шляхом створення інформаційного класу (Info class):
+In addition, this function demonstrates how to use `Info` messages that
+may be switched on and off by setting appropriate `Info` level. The need
+we address here is to be able to switch the levels of verbosity of the
+output without error-prone approach of walking through the code and commenting
+`Print` statements in and out. It is achieved by creating an info class:
 
 ```gap
 gap> InfoSmallGroupsSearch := NewInfoClass("InfoSmallGroupsSearch");
@@ -340,11 +362,12 @@ gap> InfoSmallGroupsSearch := NewInfoClass("InfoSmallGroupsSearch");
 InfoSmallGroupsSearch
 ```
 
-Тепер замість `Print("something");` можна використовувати
-`Info( InfoSmallGroupsSearch, infolevel, "something");`,
-де `infolevel` є додатним цілим числом, що визначає рівень деталізації.
-Цей рівень можна змінити на `n` за допомогою команди
-`SetInfoLevel( InfoSmallGroupsSearch, n);`. Зверніть увагу, як `Info` викликається у коді нижче:
+Now instead of `Print("something");` one could use
+`Info( InfoSmallGroupsSearch, infolevel, "something" );`
+where `infolevel` is a positive integer specifying the level of verbosity.
+This level could be changed to `n` using the command
+`SetInfoLevel( InfoSmallGroupsSearch, n);`. See actual calls of `Info` in
+the code below:
 
 ```gap
 TestOneOrderVariadic := function(f,n,r...)
@@ -400,30 +423,32 @@ return fail;
 end;
 ```
 
-У наступному прикладі показано, як можна керувати
-виводом, перемикаючи рівень деталізації для `InfoSmallGroupsSearch`:
+The following example demonstrates how the output may now be controlled
+by switching the info level for `InfoSmallGroupsSearch`:
 
 ```output
-gap> TestOneOrderVariadic(TestOneGroup,24);
+gap> TestOneOrderVariadic(IsIntegerAverageOrder,24);
 fail
 gap> SetInfoLevel( InfoSmallGroupsSearch, 1 );
-gap> TestOneOrderVariadic(TestOneGroup,24);
+gap> TestOneOrderVariadic(IsIntegerAverageOrder,24);
 #I  Checking groups 1 ... 15 of order 24
 #I  Search completed - no counterexample discovered
 fail
-gap> TestOneOrderVariadic(TestOneGroup,357);
+gap> TestOneOrderVariadic(IsIntegerAverageOrder,357);
 #I  Checking groups 1 ... 2 of order 357
 #I  Discovered counterexample: SmallGroup( 357, 1 )
 [ 357, 1 ]
 gap> SetInfoLevel( InfoSmallGroupsSearch, 0);
-gap> TestOneOrderVariadic(TestOneGroup,357);
+gap> TestOneOrderVariadic(IsIntegerAverageOrder,357);
 [ 357, 1 ]
 ```
 
-Звичайно, це вносить деякі складнощі для тестового файлу,
-який порівнює фактичний вивід з еталонним виводом. Щоб вирішити
-цю проблему, ми будемо запускати тести на інформаційному рівні 0, щоб заблокувати
-всі додаткові виводи. Оскільки сеанс GAP, в якому ми запускаємо тести, вже може використовувати інший рівень деталізації, ми запам’ятаємо цей рівень, щоб відновити його після тесту:
+Of course, this now introduces some complication for the test file,
+which compares the actual output with the reference output. To resolve
+this problem, we will decide to run the tests at info level 0 to suppress
+all additional outputs. Because the tests may have been started in the
+GAP session with a different info level, we will remember that info level
+to restore it after the test:
 
 ```output
 # Finding groups with integer average order
@@ -432,7 +457,7 @@ gap> SetInfoLevel( InfoSmallGroupsSearch, 0);
 gap> res:=[];;
 gap> for n in [1..360] do
 >      if not IsPrimePowerInt(n) then
->        t := TestOneOrderVariadic( TestOneGroup, n, 1, NrSmallGroups(n) );
+>        t := TestOneOrderVariadic( IsIntegerAverageOrder,n,1,NrSmallGroups(n) );
 >        if t <> fail then
 >          Add(res,t);
 >        fi;
@@ -445,25 +470,27 @@ gap> SetInfoLevel( InfoSmallGroupsSearch, INFO_SSS);
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Чи містить бібліотека Small Groups Library іншу групу з цією властивістю?
+## Does the Small Groups Library contain another group with this property?
 
-- Що можна сказати про порядок знайдених груп із цією властивістю?
+- What can you say about the order of the groups with this property?
 
-- Чи можна оцінити, скільки часу може зайняти перевірка всіх 408641062 груп порядку 1536?
+- Can you estimate how long it may take to check all 408641062 groups of order 1536?
 
-- Скільки груп порядку не вище 2000 можна було б перевірити,
-  за винятком _p_\-груп і груп порядку 1536?
+- How many groups of order not higher than 2000 might you be able to check,
+  excluding *p*\-groups and those of order 1536?
 
-- Чи можна знайти іншу групу з цією властивістю в бібліотеці Small Groups Library, за винятком груп порядку 1536?
+- Can you find another group with this property in the Small Groups Library
+  (of order not equal to 1536)?
+
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Організовуйте код у вигляді функцій.
-- Викликайте групи малих порядків з бібліотеки послідовно замість того, щоб створювати величезний список усіх груп одного порядку.
-- Використання `SmallGroupsInformation` може допомогти зменшити кількість варіантів для пошуку.
-- GAP не є чарівним інструментом: теоретичні знання можуть допомогти набагато більше, ніж підхід "грубої сили".
+- Organise the code into functions.
+- Create small groups one by one instead of producing a huge list of them.
+- Using `SmallGroupsInformation` may help to reduce the search space.
+- GAP is not a magic tool: theoretical knowledge may help much more than the brute-force approach.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
