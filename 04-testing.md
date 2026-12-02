@@ -1,53 +1,46 @@
 ---
-title: Using regression tests
+title: Використання регресійних тестів
 teaching: 40
 exercises: 10
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Be able to create and run test files
-- Understand how test discrepancies and runtime regressions can be identified and interpreted
-- Understand how to adjust tests to check randomised algorithms
-- Learn the 'Make it right, then make it fast' concept
+- Вміти створювати та запускати тестові файли
+- Зрозуміти, як розбіжності у тестах і зміни у швидкості обчислень можна ідентифікувати та інтерпретувати
+- Зрозуміти, як створювати тести для перевірки рандомізованих алгоритмів
+- Засвоїти концепцію "Спочатку зробіть правильно, а потім швидко"
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- Test-driven development
+- Регресійні тести
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-The code of `AvgOrdOfGroup` is very simple, and nothing could possibly go wrong
-with it. By iterating over the group instead of creating a list of its elements,
-it avoids running out of memory
-(calling `AsList(SymmetricGroup(11))` already results in exceeding the permitted
-memory). That said, the computation still takes time, with several minutes
-needed to calculate the average order of an
-element of `SymmetricGroup(11)`. But at least we are confident that it is
-correct.
+Код `AvgOrdOfGroup` дуже простий, і з ним нічого не може піти
+не так. Аналіз тільки одного елемента групи на кожній ітерації замість створення повного списку її елементів дозволяє уникнути нестачі оперативної пам'яті. Наприклад, виклик `AsList(SymmetricGroup(11))` може призвести до перевищення дозволеної пам'яті. Однак, обчислення все одно займає деякий час та для розрахунку середнього порядку
+елемента `SymmetricGroup(11)` вже буде потрібно декілька хвилин. Але принаймні ми впевнені, що він працює правильно.
 
-Now we would like to write a better version of this function using some
-theoretical facts we know from Group Theory. We may put
-`avgord.g` under version control to revert changes if need be;
-we may create a new function to keep the old one around and compare the
-results of both; but this could be made even more efficient if we
-use **regression testing**: this is the term for testing based on
-rerunning previously completed tests to check that new changes do not
-impact their correctness or worsen their performance.
+Тепер ми хотіли б написати кращу версію цієї функції, використовуючи деякі теоретичні факти,
+відомі нам із теорії груп. Ми можемо зберігати
+`avgord.g` у репозиторії Git, щоб скасувати зміни, якщо буде потрібно.
+Також, ми можемо створити нову функцію, щоб зберегти стару версію й порівняти
+результати обох функцій. Більш того, це можна зробити ще ефективніше, якщо ми
+використаємо **регресійне тестування** (**regression testing**): це термін для тестування на основі
+повторних запусків раніше перевірених тестів, щоб переконатися, що нові зміни не
+вплинуть на їх коректність або не погіршать їх роботу.
 
-To start with, we need to create a **test file**. The test file looks
-exactly like a GAP session, so it is easy to create it by copying and
-pasting a GAP session with all GAP prompts, inputs and outputs into a
-text file (a test file could be also created from a log file with a
-GAP session recorded with the help of `LogTo`). During the test, GAP will
-run all inputs from the test file, compare the outputs with those in the test
-file and report any differences.
+Спочатку нам треба створити **тестовий файл**. Тестовий файл виглядає
+точно так само, як сеанс GAP, тому його легко створити, скопіювавши та
+вставивши текст з сеансу GAP з усіма запрошеннями, вводами та виводами у
+текстовий файл. Альтернативно, тестовий файл також можна створити з файлу журналу сеансу GAP, записаного за допомогою `LogTo`. Під час тестування GAP
+буде виконувати всі команди з тестового файлу, порівнювати результати з тими, що містяться в тестовому
+файлі, і повідомляти про будь-які відмінності.
 
-GAP test files are just text files, but the common practice is to name
-them with the extension `.tst`. Now create the file `avgord.tst` in the current directory (to
-avoid typing the full path) with the following content:
+Тестові файли GAP — це просто текстові файли, але загальноприйнятою практикою є зберігати їх із розширенням `.tst`. Тепер створіть файл `avgord.tst` у поточному каталозі (для
+уникнення необхідності вводити повний шлях до файлу) з наступним вмістом:
 
 ```gap
 # tests for average order of a group element
@@ -59,16 +52,15 @@ gap> AvgOrdOfGroup(S);
 3291487/362880
 ```
 
-As you see, the test file may include comments, with certain rules specifying
-where they may be placed, because one should be able to distinguish comments
-in the test file from GAP output started with `#`. For that purpose,
-lines at the beginning of the test file that start with `#`, and one empty line
-together with one or more lines starting with `#`, are considered as comments.
-All other lines are interpreted as GAP output from the preceding GAP input.
+Як ви бачите, тестовий файл може включати коментарі, але є певні правила,
+що визначають, де ці коментарі можна розміщувати, Дійсно, потрібно мати можливість відрізняти
+коментарі у тестовому файлі від виводу GAP, який починається з `#`. Тому
+рядки на початку тестового файлу, які починаються з `#`, та один порожній рядок, після якого містяться
+один або декілька рядків, що починаються з `#`, вважаються коментарями.
+Усі інші рядки інтерпретуються як вивід, який GAP друкує у відповідь на введену команду.
 
-To run the test, one should use the function `Test` (see
-[documentation](https://docs.gap-system.org/doc/ref/chap7.html#X87712F9D8732193C).
-For example (assuming that the function `AvgOrdOfGroup` is already loaded):
+Щоб запустити тест, слід використовувати функцію `Test`, як описано в [документації](https://www.gap-system.org/Manuals/doc/ref/chap7.html#X87712F9D8732193C).
+Наприклад (за умови, що функція `AvgOrdOfGroup` вже завантажена):
 
 ```gap
 Test("avgord.tst");
@@ -78,17 +70,17 @@ Test("avgord.tst");
 true
 ```
 
-In this case, `Test` reported no discrepancies and returned `true`, so we
-conclude that the test has passed.
+У цьому випадку `Test` не знайшов розбіжностей і повернув `true`, тому
+ми робимо висновок, що тест пройдено.
 
-We will not cover the topic of writing a good and comprehensive test suite here,
-nor will we cover the various options of the `Test` function, allowing us, for
-example, to ignore differences in the output formatting, or to display the progress
-of the test, as these are described in its documentation.
+Ми не розглядатимемо написання гарного та комплексного набору тестів,
+а також не будемо розглядати додаткові параметри функції `Test`, які дозволяють,
+наприклад, ігнорувати відмінності у форматуванні виводу або відображати хід виконання
+тесту, оскільки це можна знайти в документації.
 
-Instead, we will now add more groups to `avgord.tst`, to demonstrate that the
-code also works with other kinds of groups, and to show various ways of
-combining commands in the test file:
+Замість цього додамо більше груп до `avgord.tst`, щоб продемонструвати,
+що код також працює з іншими типами груп, і показати різні способи
+використання команд у тестовому файлі:
 
 ```gap
 # tests for average order of a group element
@@ -127,7 +119,7 @@ gap> AvgOrdOfGroup(SL(2,5));
 221/40
 ```
 
-Let us test the extended version of the test again and check that it works:
+Тепер перевіримо нову версію тесту та переконаємось, що вона працює:
 
 ```gap
 Test("avgord.tst");
@@ -137,11 +129,8 @@ Test("avgord.tst");
 true
 ```
 
-Now we will work on a better implementation. Of course, the order of an element
-is an invariant of a conjugacy class of elements of a group, so we need only to
-know the orders of conjugacy classes of elements and their representatives. The
-following code, which we add into `avgord.g`, reads into GAP and redefines
-`AvgOrdOfGroup` without any syntax errors:
+Отже, після цього можна починати роботу над більш ефективною версією. Порядок елемента
+є інваріантом класу спряженості елементів групи, тому нам потрібно лише знати порядки класів спряженості елементів та їх представників. Наступний код, який ми додаємо до `avgord.g`, читається без жодних синтаксичних помилок:
 
 ```gap
 AvgOrdOfGroup := function(G)
@@ -155,7 +144,7 @@ return sum/Size(G);
 end;
 ```
 
-but when we run the test, here comes a surprise!
+але коли ми запускаємо тест, ось сюрприз!
 
 ```gap
 Read("avgord.g");
@@ -198,8 +187,8 @@ AvgOrdOfGroup(SL(2,5));
 false
 ```
 
-Indeed, we made a typo (deliberately) and replaced `Size(c)` by `Size(cc)`.
-The correct version of course should look as follows:
+Дійсно, ми допустили помилку (навмисно) і замінили `Size(c)` на `Size(cc)`.
+Звісно, правильний варіант має виглядати так:
 
 ```gap
 AvgOrdOfGroup := function(G)
@@ -213,8 +202,8 @@ return sum/Size(G);
 end;
 ```
 
-Now we will fix this in `avgord.g`, and read and test it again to check that
-the tests run correctly.
+Тепер ми виправимо цю помилку в файлі `avgord.g`, прочитаємо та протестуємо його знову, щоб перевірити,
+чи тести виконуються правильно.
 
 ```gap
 Read("avgord.g");
@@ -225,14 +214,14 @@ Test("avgord.tst");
 true
 ```
 
-Thus, the approach 'Make it right, then make it fast' helped detect a bug
-immediately after it has been introduced.
+Таким чином, підхід "Спочатку зробіть правильно, а потім швидко" допоміг виявити помилку
+відразу після її появи.
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- It is easy to create a test file by copying and pasting a GAP session.
-- Writing a good and comprehensive test suite requires some effort.
-- Make it right, then make it fast!
+- Файл з тестами легко створити, скопіювавши та вставивши текст з сеансу роботи з GAP.
+- Написання корисного та комплексного набору тестів вимагає певних зусиль.
+- Спочатку зробіть правильно, а потім швидко!
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 

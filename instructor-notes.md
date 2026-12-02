@@ -1,156 +1,116 @@
 ---
-title: Instructor Notes
+title: Примітки для інструктора
 permalink: /guide/
 ---
 
-## Overall
+## Загальні зауваження
 
-- For the first lesson, good to have access to Windows (VM or remote desktop) to
-  demonstrate some Windows-specific aspects of working with GAP.
+- Для першого уроку добре мати доступ до Windows (віртуальної машини чи через віддалений доступ), щоб продемонструвати деякі специфічні для Windows аспекти роботи з GAP.
 
-- Before start, check that everyone has installed GAP and knows how to start it.
-  Also remind that it's not advised to install in in the path with spaces, e.g. in
-  "My Documents".
+- Перед початком викладання перевірте, чи всі встановили GAP та знають, як його запустити.
+  Також нагадайте, що не рекомендується встановлювати GAP в шляху з пробілами, наприклад, в
+  "Мої документи".
 
-- It is important that learners will understand how to operate with files
-  located in different directories. `ChangeDirectoryCurrent` is the function
-  from the IO package (requires compulation), which should be available if
-  GAP is properly installed (i.e. installed following instructions for the
-  workshop). In case of any problems, the first step of troubleshooting is
-  to check whether `LoadPackage("io");` returns `fail`. If so, the remedy
-  for Windows users is to type full paths to files. Linux and macOS users
-  are less affected as for the, the way how they should start GAP is to
-  navigate to the needed directory in the Terminal and start GAP from there.
+- Важливо, щоб слухачі зрозуміли, як працювати з файлами, розташованими в різних каталогах. `ChangeDirectoryCurrent` — це функція
+  з пакета IO, який вимагає компіляції та має бути доступним, якщо
+  GAP встановлено належним чином (тобто згідно з інструкціями
+  для семінару). У разі будь-яких проблем першим кроком усунення несправностей є
+  перевірка того, що `LoadPackage("io");` не повертає `fail`. Якщо так, то розв'язанням проблеми для користувачів Windows є введення повних шляхів до файлів. Користувачам Linux та macOS знайти вихід легше, тому що вони можуть спочатку перейти до потрібного каталогу у терміналі, а потім запустити GAP звідти.
 
-- Help to adjust terminal settings, especially show to Windows users that they
-  can permanently change colours and fonts in mintty shell (the one started with
-  `gap.bat`).
+- Допоможіть налаштувати параметри терміналу, особливо покажіть користувачам Windows, що вони можуть налаштувати кольори та шрифти, які використовує термінал.
 
-- Explain how to copy and paste input and output (especially on Windows).
+- Поясніть, як копіювати та вставляти ввід та вивід (особливо у Windows).
 
-- Explain how to read lesson pages: GAP input is types without GAP prompt.
-  GAP output is ion blue colour. Errors are displayed in red. GAP promts is
-  not displayed, unless this is really necessary (e.g. to demonstrate how the
-  multi-line input works).
+- Поясніть, як читати матеріал уроку: текст, який треба вводити у GAP зображується без запрошення GAP.
+  Вивід GAP має синій колір. Помилки відображаються червоним кольором. Запрошення GAP не показані, окрім випадків, коли це справді необхідно (наприклад, щоб продемонструвати, як
+  працює багаторядковий ввід).
 
-- It is important that instructor starts GAP with `-r` option to avoid
-  interfering with own GAP settings e.g. locally installed packages and
-  other content of `.gap` directory.
+- Важливо, щоб інструктор запускав GAP з опцією `-r`, щоб уникнути використання власних налаштувань GAP, наприклад,  локально встановлених пакетів та іншого вмісту каталогу `.gap`.
 
-- To use color prompt when GAP is started with `-r` option to ignore all user
-  preferences, including this (if set), call `ColorPrompt(true);`.
+- Щоб використовувати кольорове запрошення, коли GAP запускається з опцією `-r` та ігнорує всі локальні налаштування, включаючи це (якщо встановлено), викличте `ColorPrompt(true);`.
 
-## [First session with GAP](../episodes/01-command-line.md)
+## [Перша сесія з GAP](../episodes/01-command-line.md)
 
-- Emphasize that the banner contains version info useful for citing GAP or
-  reporting bugs. Selection of packages may differ, but missing **IO** and
-  **Browse** packages indicate that these and perhaps some other packages
-  that require compilation were not compiled.
+- Підкресліть, що банер містить інформацію про версію GAP. Ці дані корисні для цитування GAP або повідомлення про помилки. Вибір пакетів може відрізнятися, але відсутність пакетів **IO** та
+  **Browse** означає, що ці та, можливо, деякі інші пакети,
+  які потребують компіляції, не були скомпільовані.
 
-- A second call to `LogTo("logfile");` will not open the new file but will report
-  that GAP is already logging to another file. In this case, either ignore it if
-  you would like to continue logging to the file already in use, or call `LogTo();`
-  to close the current log file and then call `LogTo` with an argument to start
-  logging to a new file.
+- Другий виклик `LogTo("logfile");` не відкриє новий файл, але повідомить, що GAP вже записує цю сесію до іншого файлу. У цьому випадку або проігноруйте його, якщо ви хочете продовжити ведення журналу, який уже використовується, або викличте `LogTo();`, щоб закрити поточний файл журналу, а потім викличте `LogTo` з аргументом, щоб почати запис в новому файлі.
 
-- Showing an example of the error with `factorial`, mention that such error
-  also happens if e.g. some file has to be read or some package should be loaded
-  to define the function.
+- Показуючи приклад помилки з командою `factorial`, нагадайте, що така помилка також трапляється, якщо, наприклад, для визначення функції потрібно прочитати якийсь файл або завантажити якийсь пакет.
 
-- Discuss why it's a bad practice to Google for the GAP manual instead of
-  using the GAP help system.
+- Обговоріть, чому пошук документації GAP у Google є гіршою практикою ніж використання довідкової системи GAP локально.
 
-- Be aware that help selection screen will look differently if **Browse**
-  package is not compiled.
+- Майте на увазі, що екран вибору розділів довідки виглядатиме інакше, якщо пакет **Browse** не скомпільовано.
 
-- Explain how to switch to view HTML version of the Manual with MathJax support.
+- Поясніть, як перейти до перегляду HTML-версії документації GAP з підтримкою MathJax.
 
-- Draw attention to the difference between `AsList` and `AsSSortedList`.
+- Зверніть увагу на різницю між `AsList` і `AsSSortedList`.
 
-- Help to call `WriteGapIniFile` and customise GAP e.g. to use browser as a
-  viewer.
+- Допоможіть викликати `WriteGapIniFile` і налаштувати GAP, наприклад, для використання браузера для перегляду документації.
 
-- Demonstrating how to type `Sum( List( elts, Order ) ) / Length( elts );`
-  show how to assemble this command using command line editing and moving
-  around the line, perhaps executing partial command to see their results,
-  instead of typing the whole command from first to last character sequentially.
+- При демонстрації введення `Sum( List( elts, Order ) ) / Length( elts );` покажіть, як зібрати цю команду за допомогою редагування командного рядка та переміщення по рядку, можливо, виконавши часткову команду, щоб побачити її результат,
+  замість того, щоб вводити всю команду послідовно від першого до останнього символу.
 
-- Use Etherpad to vote for approaches to calculate the average order of a list.
-  After that discuss situations when each of them may be more preferable than others.
+- Використовуйте Etherpad для голосування за підходи до обчислення середнього порядку елементів списку.
+  Після цього обговоріть ситуації, коли кожен з них може бути кращим за інші.
 
-1. Solution of the challenge: `Filtered( elts, g -> 2^g = 2 );` and
-  `Filtered( elts, g -> (1,2)^g = (1,2) );`.
+1. Розв'язання задачі: `Filtered( elts, g -> 2^g = 2 );` та `Filtered( elts, g -> (1,2)^g = (1,2) );`.
 
-## [Some more GAP objects](../episodes/02-some-objects.md)
+## [Ще декілька типів об’єктів GAP](../episodes/02-some-objects.md)
 
-- Floats, cyclotomics, finite fields elements are not used further in the
-  lesson, but we mention them briefly to show that they exist.
+- Числа з плаваючою комою, цикломатичні числа, елементи скінченних полів далі в уроці не використовуються, але ми згадаємо їх коротко, щоб показати, що вони існують.
 
-- Emphasize that organising complex objects into nested records may
-  be more efficient than nested lists.
+- Підкресліть, що організація складних об’єктів у вкладені записи може бути більш ефективною, ніж вкладені списки.
 
-- Beware that `w:="supercalifragilisticexpialidocious"; IsSubset(w,'s');`
-  results in a no-method-found error. This may be a good moment to introduce
-  this special kind of error messages.
+- Майте на увазі, що `w:="supercalifragilisticexpialidocious"; IsSubset(w,'s');` призводить до помилки "метод не знайдено". Це може бути вдалим моментом для представлення
+  цього особливого виду повідомлень про помилки.
 
-- For extending GAP with new types of objects, refer to
-  [Creating New Objects](https://docs.gap-system.org/doc/ref/chap79.html)
-  and [Examples of Extending the System](https://docs.gap-system.org/doc/ref/chap80.html)
-  of the GAP Reference Manual.
-  Also, the [Circle package](https://gap-packages.github.io/circle/)
-  provides an example of extending GAP with new multiplicative objects.
+- Щодо розширення GAP за допомогою нових типів об’єктів, дивіться розділи [Створення нових об'єктів](https://docs.gap-system.org/doc/ref/chap79.html)
+  та [Приклади розширення системи](https://docs.gap-system.org/doc/ref/chap80.html)
+  з довідкового посібника GAP.
+  Також [пакет Circle](https://gap-packages.github.io/circle/)
+  надає приклад розширення GAP новими мультиплікативними об’єктами.
 
-1. Solution of the challenge:
-  `r:=c[1]; for i in [2..Length(c)] do if c[i][2]>r[2] then r:=c[i]; fi; od; r;`
+1. Розв'язання задачі: `r:=c[1]; for i in [2..Length(c)] do if c[i][2]>r[2] then r:=c[i]; fi; od; r;`
 
-## [Functions in GAP](../episodes/03-func.md)
+## [Функції в GAP](../episodes/03-func.md)
 
-- Spend some time on the structure of the GAP function: keywords `function`,
-  `local`, `return`, `end`, and other language constructions exposed there.
+- Приділіть деякий час структурі функції GAP: ключові слова `function`, `local`, `return`, `end` та інші мовні конструкції, представлені там.
 
-- Tell how to explore the break loop while showing an example of an error
-  message.
+- Розкажіть, як досліджувати проблему, показуючи приклад повідомлення про помилку та запрошення `brk>`.
 
-## [Using regression tests](../episodes/04-testing.md)
+## [Використання регресійних тестів](../episodes/04-testing.md)
 
-- Learners may need help with formatting the test because of misplaced comments
-  and/or different formatting of the output.
+- Слухачам може знадобитися допомога з форматуванням тесту через неправильне розташування коментарів та/або інше форматування вихідних даних.
 
-- Cover aspects of making test files reproducible: random vs explicit examples,
-  suppressing output with double semicolon, etc.
+- Розгляньте аспекти створення тестових файлів, які працюють стабільно: побудова випадкових чи фіксованих прикладів, приховування виводу за допомогою подвійної крапки з комою тощо.
 
-- Refer to other options of `Test` such as comparing the output up to
-  whitespaces, displaying the progress of the test, etc.
+- Пригадайте такі параметри функції `Test`, як порівняння результату, не враховуючи пробіли, відображення прогресу тесту тощо.
 
-- Mention `TestDirectory` function to run a collection of tests.
+- Згадайте функцію `TestDirectory` для виконання набору тестів.
 
-- Mention profiling and code coverage tools.
+- Пригадайте інструменти профілювання та покриття коду.
 
-## [Small groups search](../episodes/05-small-groups.md)
+## [Пошук груп малих порядків](../episodes/05-small-groups.md)
 
-- Give an overview of `SmallGroup`, `AllSmallGroups`, `NrSmallGroups` and
-  `SmallGroupsInformation` with some examples.
+- Оглядово розкажіть про `SmallGroup`, `AllSmallGroups`, `NrSmallGroups` та `SmallGroupsInformation` та наведіть деякі приклади.
 
-- Discuss, why iterating is better than AllSmallGroups exhausting memory
-  (mention the concept of self-learning objects).
+- Обговоріть, чому перебір кращий, ніж `AllSmallGroups`, що може виснажити пам’ять (згадайте концепцію об’єктів, що самонавчаються).
 
-- A side question is how to convert a pc group, returned by `SmallGroup`, to
-  some other representation, e.g. permutation or fp group.
+- Побічне питання полягає в тому, як перетворити pc-групу, повернуту `SmallGroup`, на групу іншого типу, наприклад, групу підстановок або fp-групу.
 
-- Live coding is preferred way to teach how to develop most of the functions
-  from this lesson.
+- Програмування на льоту (live coding) є кращим способом викладання того, як створити більшість функцій з цього уроку.
 
-1. Solution of the challenge:
-  `Sum(List(Filtered([1..2000], n -> not IsPrimePowerInt(n)),NrSmallGroups)); NrSmallGroups(1536); last2-last;`.
-  In addition to `SmallGroup(105,1)` and `SmallGroup(357,1)`, another
-  group is `SmallGroup(1785,1)`.
+1. Розв'язання задачі: `Sum(List(Filtered([1..2000], n -> not IsPrimePowerInt(n)),NrSmallGroups)); NrSmallGroups(1536); last2-last;`.
+   Крім `SmallGroup(105,1)` та `SmallGroup(357,1)`, іншою групою є `SmallGroup(1785,1)`.
 
-## [Attributes and Methods](../episodes/06-attributes.md)
+## [Атрибути та методи](../episodes/06-attributes.md)
 
-- Why it is not a good idea to declare `Random` as an attribute?
+- Чому не варто оголошувати `Random` як атрибут?
 
-1. Ideas for the challenge: try `k:=1` and then `k:=k+1;n:=2^k;AvgOrdOfCollection(DihedralGroup(n));time;AvgOrdOfGroup(DihedralGroup(n));time;`.
-  Even for `k=20`, the 1st function takes about 15s and the 2nd - about 115s
-  on a MacBook Pro.
+1. Ідеї для завдання: спробуйте `k:=1`, а потім `k:=k+1;n:=2^k;AvgOrdOfCollection(DihedralGroup(n));time;AvgOrdOfGroup(DihedralGroup(n));time;`.
+   Навіть для `k=20` перша функція займає приблизно 15 секунд, а друга – приблизно 115 секунд
+   на MacBook Pro.
 
 
