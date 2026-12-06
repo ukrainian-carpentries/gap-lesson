@@ -45,20 +45,12 @@ site: sandpaper::sandpaper_site
 
 ## Підготовка
 
-1. У Вашому домашньому каталозі створіть новий каталог під назвою `avgord`.
-2. Запустіть GAP:
+Запустіть GAP:
 
-- в Linux і macOS викличте `path-to-your-gap-installation/gap-4.X.Y/gap` (за потреби відредагуйте шлях);
+- on Linux and macOS, open the terminal. First call `cd` to make sure
+  that your current directory is your home directory. Then call
+  `path-to-your-gap-installation/gap-4.X.Y/gap` (edit the path as necessary);
 - у Windows, викличте GAP через меню Пуск чи ярлик на робочому столі, створений після встановлення GAP.
-
-3. Змініть поточний каталог на `avgord`:
-
-- у Linux та macOS, виконайте команду `ChangeDirectoryCurrent("/Users/username/avgord");`
-  (за потреби відредагуйте шлях; не забудьте ввести повний шлях до вашого домашнього каталогу замість `~`).
-- у Windows, викличте `ChangeDirectoryCurrent("C:/Users/username/avgord");`
-  (за потреби відредагуйте шлях; не забудьте використовувати `/` замість `\`);
-
-4. Переконайтеся, що ваш поточний каталог налаштовано належним чином: викличте `DirectoryCurrent();` та перевірте, що виведений шлях вказує на каталог `avgord`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
