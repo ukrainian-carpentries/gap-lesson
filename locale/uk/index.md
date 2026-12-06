@@ -47,9 +47,7 @@ site: sandpaper::sandpaper_site
 
 Запустіть GAP:
 
-- on Linux and macOS, open the terminal. First call `cd` to make sure
-  that your current directory is your home directory. Then call
-  `path-to-your-gap-installation/gap-4.X.Y/gap` (edit the path as necessary);
+- У Linux та macOS, відкрийте термінал. Спочатку введіть `cd`, щоб гарантувати, що вашим поточним каталогом є ваш домашній каталог. Потім введіть `path-to-your-gap-installation/gap-4.X.Y/gap` (відредагуйте шлях необхідним чином);
 - у Windows, викличте GAP через меню Пуск чи ярлик на робочому столі, створений після встановлення GAP.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
