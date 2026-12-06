@@ -380,7 +380,7 @@
         
 <section id="aio-01-command-line"><p>Content from <a href="01-command-line.html">Перша сесія з GAP</a></p>
 <hr>
-<p>Last updated on 2026-12-02 |
+<p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/ukrainian-carpentries/gap-lesson/edit/main/episodes/01-command-line.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -477,6 +477,26 @@ GAP, а потім почати новий сеанс GAP. Перш ніж пр�
 <code>LogTo</code> без аргументів, тобто <code>LogTo();</code>, або
 вийти з GAP. Зауважте, що <code>LogTo</code> очищає файл перед запуском,
 якщо він уже існує!</p>
+<div id="як-знайти-цей-файл" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="як-знайти-цей-файл" class="callout-inner">
+<h3 class="callout-title">Як знайти цей файл?</h3>
+<div class="callout-content">
+<ul>
+<li>Файл <code>gap-intro.log</code> був створений в поточному
+каталозі.</li>
+<li>У Linux та macOS це буде каталог, з якого ви запустили GAP у
+терміналі. Якщо ви викликали <code>cd</code> перед запуском GAP, то це
+буде ваш домашній каталог.</li>
+<li>У Windows, поточним каталогом буде ваш <code>Documents</code>, тобто
+<code>C:/Users/username/Documents</code>.</li>
+</ul>
+</div>
+</div>
+</div>
 <p>Може бути корисним залишити кілька коментарів у файлі журналу на
 випадок, якщо ви повернетеся до нього в майбутньому. Коментар у GAP
 починається з символу <code>#</code> та продовжується до кінця рядка. Ви
@@ -558,8 +578,8 @@ GAP, а потім почати новий сеанс GAP. Перш ніж пр�
 </div>
 </div>
 </div>
-<p>Недруковані символи (наприклад, пробіли, табуляції та символи
-переводу рядка) не мають значення в GAP, за винятком випадків, коли вони
+<p>Недруковані символи (наприклад, пробіли, табуляції та символи нового
+рядка, не мають значення в GAP, за винятком випадків, коли вони
 знаходяться всередині рядка. Наприклад, попередню команду можна ввести
 без пробілів:</p>
 <div class="codewrapper sourceCode" id="cb12">
@@ -705,8 +725,8 @@ Even Integer” з англ. “чи є ціле число парним”) п�
 <code>NaturalHomomorphismByNormalSubgroup</code> за допомогою
 автодоповнення.</p>
 <p>Сподіваємось, те, як функції називаються в GAP, допоможе вам
-запам’ятовувати або навіть вгадувати назви бібліотечних функцій. Якщо
-назва змінної складається з кількох слів, то перша літера кожного слова
+запам’ятати або навіть вгадати назви бібліотечних функцій. Якщо назва
+змінної складається з кількох слів, то перша літера кожного слова
 пишеться з великої літери (пам’ятайте, що GAP чутливий до регістру!).
 Подальші відомості про правила іменування, які використовуються в GAP,
 задокументовані в документації GAP <a href="https://www.gap-system.org/Manuals/doc/ref/chap5.html#X81F732457F7BC851" class="external-link">тут</a>.
@@ -786,6 +806,30 @@ Return. Для цієї вправи спочатку відкрийте
 <pre class="sourceCode gap" tabindex="0"><code class="sourceCode gap"><span id="cb33-1"><a href="#cb33-1" tabindex="-1" aria-label="code-block-33-1"></a><span class="bu">SetHelpViewer</span>(<span class="st">"browser"</span>)<span class="op">;</span></span></code></pre>
 </div>
 <p>Після цього викличте довідку знову та побачите різницю!</p>
+<div id="що-робити-коли-це-не-працює" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="що-робити-коли-це-не-працює" class="callout-inner">
+<h3 class="callout-title">Що робити, коли це не працює?</h3>
+<div class="callout-content">
+<ul>
+<li>Може статися, що <code>SetHelpViewer("browser");</code> не працює в
+деяких системах</li>
+<li>Ви можете спробувати вказати браузер явно, наприклад за допомогою
+<code>SetHelpViewer("firefox");</code>
+</li>
+<li>Дивіться <code>?SetHelpViewer</code> в GAP щодо інших можливих
+аргументів в залежності від вашої операційної системи та додаткового
+програмного забезпечення</li>
+<li>Якщо нічого не допомагає, введіть
+<code>SetHelpViewer("screen");</code>, щоб повернутися до налаштувань за
+замовчуванням</li>
+</ul>
+</div>
+</div>
+</div>
 <p>Давайте тепер скопіюємо наступні вхідні дані з першого прикладу з
 глави про групи у довідковому посібнику GAP. У ньому показано, як
 створювати перестановки та присвоювати значення змінним. Це
@@ -795,10 +839,11 @@ Return. Для цієї вправи спочатку відкрийте
 <p>Якщо ви переглядаєте документацію GAP у терміналі, вам може бути
 корисно відкрити дві копії GAP, одну для читання документації та одну
 для написання коду!</p>
-<p>Цей посібник показує, як перестановки в GAP записуються в циклічній
-нотації, а також показує загальні функції, які використовуються з
-групами. Крім того, у деяких місцях використовуються дві крапки з комою
-в кінці рядка. Це зупиняє виведення результатів обчислень.</p>
+<p>Ця документація показує, як перестановки в GAP записуються в
+циклічній нотації, а також показує загальні функції, які
+використовуються з групами. Крім того, у деяких місцях використовуються
+дві крапки з комою в кінці рядка. Це зупиняє виведення результатів
+обчислень.</p>
 <div class="codewrapper sourceCode" id="cb34">
 <h3 class="code-label">GAP<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -1143,7 +1188,7 @@ Tutorial.</li>
 </div>
 </div></section><section id="aio-02-some-objects"><p>Content from <a href="02-some-objects.html">Ще декілька типів об’єктів GAP</a></p>
 <hr>
-<p>Last updated on 2026-12-02 |
+<p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/ukrainian-carpentries/gap-lesson/edit/main/episodes/02-some-objects.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1412,7 +1457,7 @@ Z(5)^0</code></pre>
 </div>
 </div></section><section id="aio-03-func"><p>Content from <a href="03-func.html">Функції в GAP</a></p>
 <hr>
-<p>Last updated on 2026-12-02 |
+<p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/ukrainian-carpentries/gap-lesson/edit/main/episodes/03-func.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1601,11 +1646,48 @@ GAP наступного разу, коли він нам знадобиться
 <code>AvgOrdOfGroup</code> для обчислення середнього порядку їхніх
 елементів у тому самому сеансі роботи з GAP. Наша наступна мета —
 зберегти цю функцію для її використання у майбутньому.</p>
+<div id="створення-каталогу-проєкту" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="створення-каталогу-проєкту" class="callout-inner">
+<h3 class="callout-title">Створення каталогу проєкту</h3>
+<div class="callout-content">
+<ol style="list-style-type: decimal">
+<li><p>За допомогою терміналу або графічного інтерфейсу користувача, у
+підкаталозі <code>Documents</code> у вашому домашньому каталозі створіть
+новий підкаталог, який називається <code>avgord</code>. Таким чином, у
+Linux та macOS це призведе до створення каталогу на кшталт
+<code>/Users/username/Documents/avgord</code>, а у Windows шлях до нього
+буде виглядати подібно
+<code>C:/Users/username/Documents/avgord</code>.</p></li>
+<li><p>У GAP, встановіть поточний каталог на новостворений
+“avgord”:</p></li>
+</ol>
+<ul>
+<li>у Linux та macOS, виконайте команду
+<code>ChangeDirectoryCurrent("/Users/username/Documents/avgord");</code>
+(за потреби відредагуйте шлях; не забудьте ввести повний шлях до вашого
+домашнього каталогу замість <code>~</code>).</li>
+<li>у Windows, викличте
+<code>ChangeDirectoryCurrent("C:/Users/username/Documents/avgord");</code>
+(за потреби відредагуйте шлях; не забудьте використовувати
+<code>/</code> замість <code>\</code>);</li>
+</ul>
+<ol start="3" style="list-style-type: decimal">
+<li>Переконайтеся, що ваш поточний каталог налаштовано належним чином:
+викличте <code>DirectoryCurrent();</code> та перевірте, що виведений
+шлях вказує на каталог <code>avgord</code>.</li>
+</ol>
+</div>
+</div>
+</div>
 <p>Використовуючи текстовий редактор (наприклад, той, з яким ви,
-можливо, працювали на попередніх уроках Software Carpentry), створіть
-текстовий файл під назвою <code>avgord.g</code>, що містить наступний
-код функції та коментарі (хороший шанс звернути увагу на коментування
-коду):</p>
+можливо, працювали на попередніх уроках Software Carpentry), створіть у
+каталозі <code>avgord</code> текстовий файл під назвою
+<code>avgord.g</code>, що містить наступний код функції та коментарі
+(хороший шанс звернути увагу на коментування коду):</p>
 <div class="codewrapper sourceCode" id="cb17">
 <h3 class="code-label">GAP<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -1653,7 +1735,8 @@ not in any function at line 2 of *stdin*</code></pre>
 </div>
 <p>Щоб ця функція була доступною, її потрібно спочатку завантажити за
 допомогою функції <code>Read</code>. Нижче ми припускаємо, що файл
-<code>avgord.g</code> знаходиться в поточному каталозі, тому шлях до
+<code>avgord.g</code> знаходиться в поточному каталозі (що ми
+забезпечили викликом <code>ChangeDirectoryCurrent</code>), тому шлях до
 нього не потрібно вказувати.</p>
 <div class="codewrapper sourceCode" id="cb22">
 <h3 class="code-label">GAP<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -1909,7 +1992,7 @@ brk&gt;</code></pre>
 </div>
 </div></section><section id="aio-04-testing"><p>Content from <a href="04-testing.html">Використання регресійних тестів</a></p>
 <hr>
-<p>Last updated on 2026-12-02 |
+<p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/ukrainian-carpentries/gap-lesson/edit/main/episodes/04-testing.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -2182,7 +2265,7 @@ brk&gt;</code></pre>
 </div>
 </div></section><section id="aio-05-small-groups"><p>Content from <a href="05-small-groups.html">Пошук груп малих порядків</a></p>
 <hr>
-<p>Last updated on 2026-12-02 |
+<p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/ukrainian-carpentries/gap-lesson/edit/main/episodes/05-small-groups.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -2610,54 +2693,67 @@ F3^7 ]</code></pre>
 <pre class="sourceCode gap" tabindex="0"><code class="sourceCode gap"><span id="cb31-1"><a href="#cb31-1" tabindex="-1" aria-label="code-block-31-1"></a><span class="va">TestOneOrderVariadic</span> <span class="op">:=</span> <span class="fu">function</span>(<span class="va">f</span><span class="op">,</span><span class="va">n</span><span class="op">,</span><span class="va">r</span><span class="op">..</span>.)</span>
 <span id="cb31-2"><a href="#cb31-2" tabindex="-1" aria-label="code-block-31-2"></a><span class="ex">local</span> <span class="va">n1</span><span class="op">,</span> <span class="va">n2</span><span class="op">,</span> <span class="va">i</span><span class="op">;</span></span>
 <span id="cb31-3"><a href="#cb31-3" tabindex="-1" aria-label="code-block-31-3"></a></span>
-<span id="cb31-4"><a href="#cb31-4" tabindex="-1" aria-label="code-block-31-4"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">Length</span>(<span class="va">r</span>) <span class="ex">in</span> [<span class="fl">0</span><span class="op">..</span><span class="fl">2</span>] <span class="cf">then</span></span>
-<span id="cb31-5"><a href="#cb31-5" tabindex="-1" aria-label="code-block-31-5"></a>  <span class="bu">Error</span>(<span class="st">"The number of arguments must be 2,3 or 4\n"</span> )<span class="op">;</span></span>
-<span id="cb31-6"><a href="#cb31-6" tabindex="-1" aria-label="code-block-31-6"></a><span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-7"><a href="#cb31-7" tabindex="-1" aria-label="code-block-31-7"></a></span>
-<span id="cb31-8"><a href="#cb31-8" tabindex="-1" aria-label="code-block-31-8"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">IsFunction</span>( <span class="va">f</span> ) <span class="cf">then</span></span>
-<span id="cb31-9"><a href="#cb31-9" tabindex="-1" aria-label="code-block-31-9"></a>  <span class="bu">Error</span>(<span class="st">"The first argument must be a function\n"</span> )<span class="op">;</span></span>
-<span id="cb31-10"><a href="#cb31-10" tabindex="-1" aria-label="code-block-31-10"></a><span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-11"><a href="#cb31-11" tabindex="-1" aria-label="code-block-31-11"></a></span>
-<span id="cb31-12"><a href="#cb31-12" tabindex="-1" aria-label="code-block-31-12"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">IsPosInt</span>( <span class="va">n</span> ) <span class="cf">then</span></span>
-<span id="cb31-13"><a href="#cb31-13" tabindex="-1" aria-label="code-block-31-13"></a>  <span class="bu">Error</span>(<span class="st">"The second argument must be a positive integer\n"</span> )<span class="op">;</span></span>
-<span id="cb31-14"><a href="#cb31-14" tabindex="-1" aria-label="code-block-31-14"></a><span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-15"><a href="#cb31-15" tabindex="-1" aria-label="code-block-31-15"></a></span>
-<span id="cb31-16"><a href="#cb31-16" tabindex="-1" aria-label="code-block-31-16"></a><span class="cf">if</span> <span class="bu">IsBound</span>(<span class="va">r</span>[<span class="fl">1</span>]) <span class="cf">then</span></span>
-<span id="cb31-17"><a href="#cb31-17" tabindex="-1" aria-label="code-block-31-17"></a>  <span class="va">n1</span><span class="op">:=</span><span class="va">r</span>[<span class="fl">1</span>]<span class="op">;</span></span>
-<span id="cb31-18"><a href="#cb31-18" tabindex="-1" aria-label="code-block-31-18"></a>  <span class="cf">if</span> <span class="cn">not</span> <span class="va">n1</span> <span class="ex">in</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)] <span class="cf">then</span></span>
-<span id="cb31-19"><a href="#cb31-19" tabindex="-1" aria-label="code-block-31-19"></a>    <span class="bu">Error</span>(<span class="st">"The 3rd argument, if present, must belong to "</span><span class="op">,</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)]<span class="op">,</span> <span class="st">"\n"</span> )<span class="op">;</span></span>
-<span id="cb31-20"><a href="#cb31-20" tabindex="-1" aria-label="code-block-31-20"></a>  <span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-21"><a href="#cb31-21" tabindex="-1" aria-label="code-block-31-21"></a><span class="cf">else</span></span>
-<span id="cb31-22"><a href="#cb31-22" tabindex="-1" aria-label="code-block-31-22"></a>  <span class="va">n1</span><span class="op">:=</span><span class="fl">1</span><span class="op">;</span></span>
-<span id="cb31-23"><a href="#cb31-23" tabindex="-1" aria-label="code-block-31-23"></a><span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-24"><a href="#cb31-24" tabindex="-1" aria-label="code-block-31-24"></a></span>
-<span id="cb31-25"><a href="#cb31-25" tabindex="-1" aria-label="code-block-31-25"></a><span class="cf">if</span> <span class="bu">IsBound</span>(<span class="va">r</span>[<span class="fl">2</span>]) <span class="cf">then</span></span>
-<span id="cb31-26"><a href="#cb31-26" tabindex="-1" aria-label="code-block-31-26"></a>  <span class="va">n2</span><span class="op">:=</span><span class="va">r</span>[<span class="fl">2</span>]<span class="op">;</span></span>
-<span id="cb31-27"><a href="#cb31-27" tabindex="-1" aria-label="code-block-31-27"></a>  <span class="cf">if</span> <span class="cn">not</span> <span class="va">n2</span> <span class="ex">in</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)] <span class="cf">then</span></span>
-<span id="cb31-28"><a href="#cb31-28" tabindex="-1" aria-label="code-block-31-28"></a>    <span class="bu">Error</span>(<span class="st">"The 4th argument, if present, must belong to "</span><span class="op">,</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)]<span class="op">,</span> <span class="st">"\n"</span> )<span class="op">;</span></span>
-<span id="cb31-29"><a href="#cb31-29" tabindex="-1" aria-label="code-block-31-29"></a>  <span class="cf">elif</span> <span class="va">n2</span> <span class="op">&lt;</span> <span class="va">n1</span> <span class="cf">then</span></span>
-<span id="cb31-30"><a href="#cb31-30" tabindex="-1" aria-label="code-block-31-30"></a>    <span class="bu">Error</span>(<span class="st">"The 4th argument, if present, must be greater or equal to the 3rd \n"</span> )<span class="op">;</span></span>
-<span id="cb31-31"><a href="#cb31-31" tabindex="-1" aria-label="code-block-31-31"></a>  <span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-32"><a href="#cb31-32" tabindex="-1" aria-label="code-block-31-32"></a><span class="cf">else</span></span>
-<span id="cb31-33"><a href="#cb31-33" tabindex="-1" aria-label="code-block-31-33"></a>  <span class="va">n2</span><span class="op">:=</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)<span class="op">;</span></span>
-<span id="cb31-34"><a href="#cb31-34" tabindex="-1" aria-label="code-block-31-34"></a><span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-35"><a href="#cb31-35" tabindex="-1" aria-label="code-block-31-35"></a></span>
-<span id="cb31-36"><a href="#cb31-36" tabindex="-1" aria-label="code-block-31-36"></a><span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
-<span id="cb31-37"><a href="#cb31-37" tabindex="-1" aria-label="code-block-31-37"></a>      <span class="st">"Checking groups "</span><span class="op">,</span> <span class="va">n1</span><span class="op">,</span> <span class="st">" ... "</span><span class="op">,</span> <span class="va">n2</span><span class="op">,</span> <span class="st">" of order "</span><span class="op">,</span> <span class="va">n</span> )<span class="op">;</span></span>
-<span id="cb31-38"><a href="#cb31-38" tabindex="-1" aria-label="code-block-31-38"></a><span class="cf">for</span> <span class="va">i</span> <span class="ex">in</span> [<span class="va">n1</span><span class="op">..</span><span class="va">n2</span>] <span class="cf">do</span></span>
-<span id="cb31-39"><a href="#cb31-39" tabindex="-1" aria-label="code-block-31-39"></a>  <span class="cf">if</span> <span class="bu">InfoLevel</span>( <span class="va">InfoSmallGroupsSearch</span> ) <span class="op">&gt;</span> <span class="fl">1</span> <span class="cf">then</span></span>
-<span id="cb31-40"><a href="#cb31-40" tabindex="-1" aria-label="code-block-31-40"></a>    <span class="bu">Print</span>(<span class="va">i</span><span class="op">,</span> <span class="st">"/"</span><span class="op">,</span> <span class="bu">NrSmallGroups</span>(<span class="va">n</span>)<span class="op">,</span> <span class="st">"\r"</span>)<span class="op">;</span></span>
-<span id="cb31-41"><a href="#cb31-41" tabindex="-1" aria-label="code-block-31-41"></a>  <span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-42"><a href="#cb31-42" tabindex="-1" aria-label="code-block-31-42"></a>  <span class="cf">if</span> <span class="va">f</span>(<span class="bu">SmallGroup</span>(<span class="va">n</span><span class="op">,</span><span class="va">i</span>)) <span class="cf">then</span></span>
-<span id="cb31-43"><a href="#cb31-43" tabindex="-1" aria-label="code-block-31-43"></a>    <span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
-<span id="cb31-44"><a href="#cb31-44" tabindex="-1" aria-label="code-block-31-44"></a>          <span class="st">"Discovered counterexample: SmallGroup( "</span><span class="op">,</span> <span class="va">n</span><span class="op">,</span> <span class="st">", "</span><span class="op">,</span> <span class="va">i</span><span class="op">,</span> <span class="st">" )"</span> )<span class="op">;</span></span>
-<span id="cb31-45"><a href="#cb31-45" tabindex="-1" aria-label="code-block-31-45"></a>    <span class="ex">return</span> [<span class="va">n</span><span class="op">,</span><span class="va">i</span>]<span class="op">;</span></span>
-<span id="cb31-46"><a href="#cb31-46" tabindex="-1" aria-label="code-block-31-46"></a>  <span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-47"><a href="#cb31-47" tabindex="-1" aria-label="code-block-31-47"></a><span class="cf">od</span><span class="op">;</span></span>
-<span id="cb31-48"><a href="#cb31-48" tabindex="-1" aria-label="code-block-31-48"></a><span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
-<span id="cb31-49"><a href="#cb31-49" tabindex="-1" aria-label="code-block-31-49"></a>      <span class="st">"Search completed - no counterexample discovered"</span> )<span class="op">;</span></span>
-<span id="cb31-50"><a href="#cb31-50" tabindex="-1" aria-label="code-block-31-50"></a><span class="ex">return</span> <span class="cn">fail</span><span class="op">;</span></span>
-<span id="cb31-51"><a href="#cb31-51" tabindex="-1" aria-label="code-block-31-51"></a><span class="fu">end</span><span class="op">;</span></span></code></pre>
+<span id="cb31-4"><a href="#cb31-4" tabindex="-1" aria-label="code-block-31-4"></a>#<span class="co"> перевірка кількості аргументів та їх типів</span></span>
+<span id="cb31-5"><a href="#cb31-5" tabindex="-1" aria-label="code-block-31-5"></a></span>
+<span id="cb31-6"><a href="#cb31-6" tabindex="-1" aria-label="code-block-31-6"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">Length</span>(<span class="va">r</span>) <span class="ex">in</span> [<span class="fl">0</span><span class="op">..</span><span class="fl">2</span>] <span class="cf">then</span></span>
+<span id="cb31-7"><a href="#cb31-7" tabindex="-1" aria-label="code-block-31-7"></a>  <span class="bu">Error</span>(<span class="st">"The number of arguments must be 2,3 or 4\n"</span> )<span class="op">;</span></span>
+<span id="cb31-8"><a href="#cb31-8" tabindex="-1" aria-label="code-block-31-8"></a><span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-9"><a href="#cb31-9" tabindex="-1" aria-label="code-block-31-9"></a></span>
+<span id="cb31-10"><a href="#cb31-10" tabindex="-1" aria-label="code-block-31-10"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">IsFunction</span>( <span class="va">f</span> ) <span class="cf">then</span></span>
+<span id="cb31-11"><a href="#cb31-11" tabindex="-1" aria-label="code-block-31-11"></a>  <span class="bu">Error</span>(<span class="st">"The first argument must be a function\n"</span> )<span class="op">;</span></span>
+<span id="cb31-12"><a href="#cb31-12" tabindex="-1" aria-label="code-block-31-12"></a><span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-13"><a href="#cb31-13" tabindex="-1" aria-label="code-block-31-13"></a></span>
+<span id="cb31-14"><a href="#cb31-14" tabindex="-1" aria-label="code-block-31-14"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">IsPosInt</span>( <span class="va">n</span> ) <span class="cf">then</span></span>
+<span id="cb31-15"><a href="#cb31-15" tabindex="-1" aria-label="code-block-31-15"></a>  <span class="bu">Error</span>(<span class="st">"The second argument must be a positive integer\n"</span> )<span class="op">;</span></span>
+<span id="cb31-16"><a href="#cb31-16" tabindex="-1" aria-label="code-block-31-16"></a><span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-17"><a href="#cb31-17" tabindex="-1" aria-label="code-block-31-17"></a></span>
+<span id="cb31-18"><a href="#cb31-18" tabindex="-1" aria-label="code-block-31-18"></a>#<span class="co"> якщо вказано третій аргумент, він не може перевищувати</span></span>
+<span id="cb31-19"><a href="#cb31-19" tabindex="-1" aria-label="code-block-31-19"></a>#<span class="co"> кількість груп порядку n</span></span>
+<span id="cb31-20"><a href="#cb31-20" tabindex="-1" aria-label="code-block-31-20"></a><span class="cf">if</span> <span class="bu">IsBound</span>(<span class="va">r</span>[<span class="fl">1</span>]) <span class="cf">then</span></span>
+<span id="cb31-21"><a href="#cb31-21" tabindex="-1" aria-label="code-block-31-21"></a>  <span class="va">n1</span><span class="op">:=</span><span class="va">r</span>[<span class="fl">1</span>]<span class="op">;</span></span>
+<span id="cb31-22"><a href="#cb31-22" tabindex="-1" aria-label="code-block-31-22"></a>  <span class="cf">if</span> <span class="cn">not</span> <span class="va">n1</span> <span class="ex">in</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)] <span class="cf">then</span></span>
+<span id="cb31-23"><a href="#cb31-23" tabindex="-1" aria-label="code-block-31-23"></a>    <span class="bu">Error</span>(<span class="st">"The 3rd argument, if present, must belong to "</span><span class="op">,</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)]<span class="op">,</span> <span class="st">"\n"</span> )<span class="op">;</span></span>
+<span id="cb31-24"><a href="#cb31-24" tabindex="-1" aria-label="code-block-31-24"></a>  <span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-25"><a href="#cb31-25" tabindex="-1" aria-label="code-block-31-25"></a><span class="cf">else</span></span>
+<span id="cb31-26"><a href="#cb31-26" tabindex="-1" aria-label="code-block-31-26"></a>  #<span class="co"> значення за замовчуванням, якщо третій аргумент не вказано</span></span>
+<span id="cb31-27"><a href="#cb31-27" tabindex="-1" aria-label="code-block-31-27"></a>  <span class="va">n1</span><span class="op">:=</span><span class="fl">1</span><span class="op">;</span></span>
+<span id="cb31-28"><a href="#cb31-28" tabindex="-1" aria-label="code-block-31-28"></a><span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-29"><a href="#cb31-29" tabindex="-1" aria-label="code-block-31-29"></a></span>
+<span id="cb31-30"><a href="#cb31-30" tabindex="-1" aria-label="code-block-31-30"></a>#<span class="co"> якщо вказано четвертий аргумент, він не може перевищувати</span></span>
+<span id="cb31-31"><a href="#cb31-31" tabindex="-1" aria-label="code-block-31-31"></a>#<span class="co"> кількість груп порядку n, та не може бути меншим, ніж третій аргумент</span></span>
+<span id="cb31-32"><a href="#cb31-32" tabindex="-1" aria-label="code-block-31-32"></a><span class="cf">if</span> <span class="bu">IsBound</span>(<span class="va">r</span>[<span class="fl">2</span>]) <span class="cf">then</span></span>
+<span id="cb31-33"><a href="#cb31-33" tabindex="-1" aria-label="code-block-31-33"></a>  <span class="va">n2</span><span class="op">:=</span><span class="va">r</span>[<span class="fl">2</span>]<span class="op">;</span></span>
+<span id="cb31-34"><a href="#cb31-34" tabindex="-1" aria-label="code-block-31-34"></a>  <span class="cf">if</span> <span class="cn">not</span> <span class="va">n2</span> <span class="ex">in</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)] <span class="cf">then</span></span>
+<span id="cb31-35"><a href="#cb31-35" tabindex="-1" aria-label="code-block-31-35"></a>    <span class="bu">Error</span>(<span class="st">"The 4th argument, if present, must belong to "</span><span class="op">,</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)]<span class="op">,</span> <span class="st">"\n"</span> )<span class="op">;</span></span>
+<span id="cb31-36"><a href="#cb31-36" tabindex="-1" aria-label="code-block-31-36"></a>  <span class="cf">elif</span> <span class="va">n2</span> <span class="op">&lt;</span> <span class="va">n1</span> <span class="cf">then</span></span>
+<span id="cb31-37"><a href="#cb31-37" tabindex="-1" aria-label="code-block-31-37"></a>    <span class="bu">Error</span>(<span class="st">"The 4th argument, if present, must be greater or equal to the 3rd \n"</span> )<span class="op">;</span></span>
+<span id="cb31-38"><a href="#cb31-38" tabindex="-1" aria-label="code-block-31-38"></a>  <span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-39"><a href="#cb31-39" tabindex="-1" aria-label="code-block-31-39"></a><span class="cf">else</span></span>
+<span id="cb31-40"><a href="#cb31-40" tabindex="-1" aria-label="code-block-31-40"></a>  #<span class="co"> значення за замовчуванням, якщо четвертий аргумент не вказано</span></span>
+<span id="cb31-41"><a href="#cb31-41" tabindex="-1" aria-label="code-block-31-41"></a>  <span class="va">n2</span><span class="op">:=</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)<span class="op">;</span></span>
+<span id="cb31-42"><a href="#cb31-42" tabindex="-1" aria-label="code-block-31-42"></a><span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-43"><a href="#cb31-43" tabindex="-1" aria-label="code-block-31-43"></a></span>
+<span id="cb31-44"><a href="#cb31-44" tabindex="-1" aria-label="code-block-31-44"></a>#<span class="co"> тепер усі параметри визначені, і можна починати пошук</span></span>
+<span id="cb31-45"><a href="#cb31-45" tabindex="-1" aria-label="code-block-31-45"></a></span>
+<span id="cb31-46"><a href="#cb31-46" tabindex="-1" aria-label="code-block-31-46"></a><span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
+<span id="cb31-47"><a href="#cb31-47" tabindex="-1" aria-label="code-block-31-47"></a>      <span class="st">"Checking groups "</span><span class="op">,</span> <span class="va">n1</span><span class="op">,</span> <span class="st">" ... "</span><span class="op">,</span> <span class="va">n2</span><span class="op">,</span> <span class="st">" of order "</span><span class="op">,</span> <span class="va">n</span> )<span class="op">;</span></span>
+<span id="cb31-48"><a href="#cb31-48" tabindex="-1" aria-label="code-block-31-48"></a></span>
+<span id="cb31-49"><a href="#cb31-49" tabindex="-1" aria-label="code-block-31-49"></a><span class="cf">for</span> <span class="va">i</span> <span class="ex">in</span> [<span class="va">n1</span><span class="op">..</span><span class="va">n2</span>] <span class="cf">do</span></span>
+<span id="cb31-50"><a href="#cb31-50" tabindex="-1" aria-label="code-block-31-50"></a>  <span class="cf">if</span> <span class="bu">InfoLevel</span>( <span class="va">InfoSmallGroupsSearch</span> ) <span class="op">&gt;</span> <span class="fl">1</span> <span class="cf">then</span></span>
+<span id="cb31-51"><a href="#cb31-51" tabindex="-1" aria-label="code-block-31-51"></a>    <span class="bu">Print</span>(<span class="va">i</span><span class="op">,</span> <span class="st">"/"</span><span class="op">,</span> <span class="bu">NrSmallGroups</span>(<span class="va">n</span>)<span class="op">,</span> <span class="st">"\r"</span>)<span class="op">;</span></span>
+<span id="cb31-52"><a href="#cb31-52" tabindex="-1" aria-label="code-block-31-52"></a>  <span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-53"><a href="#cb31-53" tabindex="-1" aria-label="code-block-31-53"></a>  <span class="cf">if</span> <span class="va">f</span>(<span class="bu">SmallGroup</span>(<span class="va">n</span><span class="op">,</span><span class="va">i</span>)) <span class="cf">then</span></span>
+<span id="cb31-54"><a href="#cb31-54" tabindex="-1" aria-label="code-block-31-54"></a>    <span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
+<span id="cb31-55"><a href="#cb31-55" tabindex="-1" aria-label="code-block-31-55"></a>          <span class="st">"Discovered counterexample: SmallGroup( "</span><span class="op">,</span> <span class="va">n</span><span class="op">,</span> <span class="st">", "</span><span class="op">,</span> <span class="va">i</span><span class="op">,</span> <span class="st">" )"</span> )<span class="op">;</span></span>
+<span id="cb31-56"><a href="#cb31-56" tabindex="-1" aria-label="code-block-31-56"></a>    <span class="ex">return</span> [<span class="va">n</span><span class="op">,</span><span class="va">i</span>]<span class="op">;</span></span>
+<span id="cb31-57"><a href="#cb31-57" tabindex="-1" aria-label="code-block-31-57"></a>  <span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-58"><a href="#cb31-58" tabindex="-1" aria-label="code-block-31-58"></a><span class="cf">od</span><span class="op">;</span></span>
+<span id="cb31-59"><a href="#cb31-59" tabindex="-1" aria-label="code-block-31-59"></a></span>
+<span id="cb31-60"><a href="#cb31-60" tabindex="-1" aria-label="code-block-31-60"></a><span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
+<span id="cb31-61"><a href="#cb31-61" tabindex="-1" aria-label="code-block-31-61"></a>      <span class="st">"Search completed - no counterexample discovered"</span> )<span class="op">;</span></span>
+<span id="cb31-62"><a href="#cb31-62" tabindex="-1" aria-label="code-block-31-62"></a></span>
+<span id="cb31-63"><a href="#cb31-63" tabindex="-1" aria-label="code-block-31-63"></a><span class="ex">return</span> <span class="cn">fail</span><span class="op">;</span></span>
+<span id="cb31-64"><a href="#cb31-64" tabindex="-1" aria-label="code-block-31-64"></a><span class="fu">end</span><span class="op">;</span></span></code></pre>
 </div>
 <p>У наступному прикладі показано, як можна керувати виводом,
 перемикаючи рівень деталізації для
@@ -2747,7 +2843,7 @@ Groups Library, за винятком груп порядку 1536?</p></li>
 </div>
 </div></section><section id="aio-06-attributes"><p>Content from <a href="06-attributes.html">Атрибути та методи</a></p>
 <hr>
-<p>Last updated on 2026-12-02 |
+<p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/ukrainian-carpentries/gap-lesson/edit/main/episodes/06-attributes.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -3110,8 +3206,8 @@ Groups Library, за винятком груп порядку 1536?</p></li>
   "url": "https://ukrainian-carpentries.github.io/gap-lesson/aio.html",
   "identifier": "https://ukrainian-carpentries.github.io/gap-lesson/aio.html",
   "dateCreated": "2014-10-21",
-  "dateModified": "2026-12-02",
-  "datePublished": "2026-12-02"
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06"
 }
 
   </script><script>

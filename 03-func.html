@@ -326,7 +326,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Функції в GAP</h1>
-        <p>Last updated on 2026-12-02 |
+        <p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/ukrainian-carpentries/gap-lesson/edit/main/episodes/03-func.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -513,11 +513,42 @@ GAP наступного разу, коли він нам знадобиться
 <code>AvgOrdOfGroup</code> для обчислення середнього порядку їхніх
 елементів у тому самому сеансі роботи з GAP. Наша наступна мета —
 зберегти цю функцію для її використання у майбутньому.</p>
+<div id="створення-каталогу-проєкту" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="створення-каталогу-проєкту" class="callout-inner">
+<h3 class="callout-title">Створення каталогу проєкту</h3>
+<div class="callout-content">
+<ol style="list-style-type: decimal"><li><p>За допомогою терміналу або графічного інтерфейсу користувача, у
+підкаталозі <code>Documents</code> у вашому домашньому каталозі створіть
+новий підкаталог, який називається <code>avgord</code>. Таким чином, у
+Linux та macOS це призведе до створення каталогу на кшталт
+<code>/Users/username/Documents/avgord</code>, а у Windows шлях до нього
+буде виглядати подібно
+<code>C:/Users/username/Documents/avgord</code>.</p></li>
+<li><p>У GAP, встановіть поточний каталог на новостворений
+“avgord”:</p></li>
+</ol><ul><li>у Linux та macOS, виконайте команду
+<code>ChangeDirectoryCurrent("/Users/username/Documents/avgord");</code>
+(за потреби відредагуйте шлях; не забудьте ввести повний шлях до вашого
+домашнього каталогу замість <code>~</code>).</li>
+<li>у Windows, викличте
+<code>ChangeDirectoryCurrent("C:/Users/username/Documents/avgord");</code>
+(за потреби відредагуйте шлях; не забудьте використовувати
+<code>/</code> замість <code>\</code>);</li>
+</ul><ol start="3" style="list-style-type: decimal"><li>Переконайтеся, що ваш поточний каталог налаштовано належним чином:
+викличте <code>DirectoryCurrent();</code> та перевірте, що виведений
+шлях вказує на каталог <code>avgord</code>.</li>
+</ol></div>
+</div>
+</div>
 <p>Використовуючи текстовий редактор (наприклад, той, з яким ви,
-можливо, працювали на попередніх уроках Software Carpentry), створіть
-текстовий файл під назвою <code>avgord.g</code>, що містить наступний
-код функції та коментарі (хороший шанс звернути увагу на коментування
-коду):</p>
+можливо, працювали на попередніх уроках Software Carpentry), створіть у
+каталозі <code>avgord</code> текстовий файл під назвою
+<code>avgord.g</code>, що містить наступний код функції та коментарі
+(хороший шанс звернути увагу на коментування коду):</p>
 <div class="codewrapper sourceCode" id="cb17">
 <h3 class="code-label">GAP<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -565,7 +596,8 @@ not in any function at line 2 of *stdin*</code></pre>
 </div>
 <p>Щоб ця функція була доступною, її потрібно спочатку завантажити за
 допомогою функції <code>Read</code>. Нижче ми припускаємо, що файл
-<code>avgord.g</code> знаходиться в поточному каталозі, тому шлях до
+<code>avgord.g</code> знаходиться в поточному каталозі (що ми
+забезпечили викликом <code>ChangeDirectoryCurrent</code>), тому шлях до
 нього не потрібно вказувати.</p>
 <div class="codewrapper sourceCode" id="cb22">
 <h3 class="code-label">GAP<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -879,8 +911,8 @@ brk&gt;</code></pre>
   "url": "https://ukrainian-carpentries.github.io/gap-lesson/03-func.html",
   "identifier": "https://ukrainian-carpentries.github.io/gap-lesson/03-func.html",
   "dateCreated": "2014-10-21",
-  "dateModified": "2026-12-02",
-  "datePublished": "2026-12-02"
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06"
 }
 
   </script><script>

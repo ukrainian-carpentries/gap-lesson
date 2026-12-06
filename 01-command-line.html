@@ -326,7 +326,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Перша сесія з GAP</h1>
-        <p>Last updated on 2026-12-02 |
+        <p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/ukrainian-carpentries/gap-lesson/edit/main/episodes/01-command-line.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -425,6 +425,24 @@ GAP, а потім почати новий сеанс GAP. Перш ніж пр�
 <code>LogTo</code> без аргументів, тобто <code>LogTo();</code>, або
 вийти з GAP. Зауважте, що <code>LogTo</code> очищає файл перед запуском,
 якщо він уже існує!</p>
+<div id="як-знайти-цей-файл" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="як-знайти-цей-файл" class="callout-inner">
+<h3 class="callout-title">Як знайти цей файл?</h3>
+<div class="callout-content">
+<ul><li>Файл <code>gap-intro.log</code> був створений в поточному
+каталозі.</li>
+<li>У Linux та macOS це буде каталог, з якого ви запустили GAP у
+терміналі. Якщо ви викликали <code>cd</code> перед запуском GAP, то це
+буде ваш домашній каталог.</li>
+<li>У Windows, поточним каталогом буде ваш <code>Documents</code>, тобто
+<code>C:/Users/username/Documents</code>.</li>
+</ul></div>
+</div>
+</div>
 <p>Може бути корисним залишити кілька коментарів у файлі журналу на
 випадок, якщо ви повернетеся до нього в майбутньому. Коментар у GAP
 починається з символу <code>#</code> та продовжується до кінця рядка. Ви
@@ -504,8 +522,8 @@ GAP, а потім почати новий сеанс GAP. Перш ніж пр�
 </ul></div>
 </div>
 </div>
-<p>Недруковані символи (наприклад, пробіли, табуляції та символи
-переводу рядка) не мають значення в GAP, за винятком випадків, коли вони
+<p>Недруковані символи (наприклад, пробіли, табуляції та символи нового
+рядка, не мають значення в GAP, за винятком випадків, коли вони
 знаходяться всередині рядка. Наприклад, попередню команду можна ввести
 без пробілів:</p>
 <div class="codewrapper sourceCode" id="cb12">
@@ -651,8 +669,8 @@ Even Integer” з англ. “чи є ціле число парним”) п�
 <code>NaturalHomomorphismByNormalSubgroup</code> за допомогою
 автодоповнення.</p>
 <p>Сподіваємось, те, як функції називаються в GAP, допоможе вам
-запам’ятовувати або навіть вгадувати назви бібліотечних функцій. Якщо
-назва змінної складається з кількох слів, то перша літера кожного слова
+запам’ятати або навіть вгадати назви бібліотечних функцій. Якщо назва
+змінної складається з кількох слів, то перша літера кожного слова
 пишеться з великої літери (пам’ятайте, що GAP чутливий до регістру!).
 Подальші відомості про правила іменування, які використовуються в GAP,
 задокументовані в документації GAP <a href="https://www.gap-system.org/Manuals/doc/ref/chap5.html#X81F732457F7BC851" class="external-link">тут</a>.
@@ -732,6 +750,28 @@ Return. Для цієї вправи спочатку відкрийте
 <pre class="sourceCode gap" tabindex="0"><code class="sourceCode gap"><span id="cb33-1"><a href="#cb33-1" tabindex="-1" aria-label="code-block-33-1"></a><span class="bu">SetHelpViewer</span>(<span class="st">"browser"</span>)<span class="op">;</span></span></code></pre>
 </div>
 <p>Після цього викличте довідку знову та побачите різницю!</p>
+<div id="що-робити-коли-це-не-працює" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="що-робити-коли-це-не-працює" class="callout-inner">
+<h3 class="callout-title">Що робити, коли це не працює?</h3>
+<div class="callout-content">
+<ul><li>Може статися, що <code>SetHelpViewer("browser");</code> не працює в
+деяких системах</li>
+<li>Ви можете спробувати вказати браузер явно, наприклад за допомогою
+<code>SetHelpViewer("firefox");</code>
+</li>
+<li>Дивіться <code>?SetHelpViewer</code> в GAP щодо інших можливих
+аргументів в залежності від вашої операційної системи та додаткового
+програмного забезпечення</li>
+<li>Якщо нічого не допомагає, введіть
+<code>SetHelpViewer("screen");</code>, щоб повернутися до налаштувань за
+замовчуванням</li>
+</ul></div>
+</div>
+</div>
 <p>Давайте тепер скопіюємо наступні вхідні дані з першого прикладу з
 глави про групи у довідковому посібнику GAP. У ньому показано, як
 створювати перестановки та присвоювати значення змінним. Це
@@ -741,10 +781,11 @@ Return. Для цієї вправи спочатку відкрийте
 <p>Якщо ви переглядаєте документацію GAP у терміналі, вам може бути
 корисно відкрити дві копії GAP, одну для читання документації та одну
 для написання коду!</p>
-<p>Цей посібник показує, як перестановки в GAP записуються в циклічній
-нотації, а також показує загальні функції, які використовуються з
-групами. Крім того, у деяких місцях використовуються дві крапки з комою
-в кінці рядка. Це зупиняє виведення результатів обчислень.</p>
+<p>Ця документація показує, як перестановки в GAP записуються в
+циклічній нотації, а також показує загальні функції, які
+використовуються з групами. Крім того, у деяких місцях використовуються
+дві крапки з комою в кінці рядка. Це зупиняє виведення результатів
+обчислень.</p>
 <div class="codewrapper sourceCode" id="cb34">
 <h3 class="code-label">GAP<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -1135,8 +1176,8 @@ Tutorial.</li>
   "url": "https://ukrainian-carpentries.github.io/gap-lesson/01-command-line.html",
   "identifier": "https://ukrainian-carpentries.github.io/gap-lesson/01-command-line.html",
   "dateCreated": "2014-10-21",
-  "dateModified": "2026-12-02",
-  "datePublished": "2026-12-02"
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06"
 }
 
   </script><script>
