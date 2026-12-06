@@ -350,6 +350,8 @@ InfoSmallGroupsSearch
 TestOneOrderVariadic := function(f,n,r...)
 local n1, n2, i;
 
+# перевірка кількості аргументів та їх типів
+
 if not Length(r) in [0..2] then
   Error("The number of arguments must be 2,3 or 4\n" );
 fi;
@@ -362,15 +364,20 @@ if not IsPosInt( n ) then
   Error("The second argument must be a positive integer\n" );
 fi;
 
+# якщо вказано третій аргумент, він не може перевищувати
+# кількість груп порядку n
 if IsBound(r[1]) then
   n1:=r[1];
   if not n1 in [1..NrSmallGroups(n)] then
     Error("The 3rd argument, if present, must belong to ", [1..NrSmallGroups(n)], "\n" );
   fi;
 else
+  # значення за замовчуванням, якщо третій аргумент не вказано
   n1:=1;
 fi;
 
+# якщо вказано четвертий аргумент, він не може перевищувати
+# кількість груп порядку n, та не може бути меншим, ніж третій аргумент
 if IsBound(r[2]) then
   n2:=r[2];
   if not n2 in [1..NrSmallGroups(n)] then
@@ -379,11 +386,15 @@ if IsBound(r[2]) then
     Error("The 4th argument, if present, must be greater or equal to the 3rd \n" );
   fi;
 else
+  # значення за замовчуванням, якщо четвертий аргумент не вказано
   n2:=NrSmallGroups(n);
 fi;
 
+# тепер усі параметри визначені, і можна починати пошук
+
 Info( InfoSmallGroupsSearch, 1,
       "Checking groups ", n1, " ... ", n2, " of order ", n );
+
 for i in [n1..n2] do
   if InfoLevel( InfoSmallGroupsSearch ) > 1 then
     Print(i, "/", NrSmallGroups(n), "\r");
@@ -394,8 +405,10 @@ for i in [n1..n2] do
     return [n,i];
   fi;
 od;
+
 Info( InfoSmallGroupsSearch, 1,
       "Search completed - no counterexample discovered" );
+
 return fail;
 end;
 ```
