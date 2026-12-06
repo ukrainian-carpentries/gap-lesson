@@ -66,14 +66,11 @@ LogTo("gap-intro.log");
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## How to find this file?
+## Як знайти цей файл?
 
-- The file `gap-intro.log` was created in the current directory.
-- On Linux and macOS this should be the directory from which you have
-  started GAP in the terminal. If you have called `cd` before starting
-  GAP, it will your home directory.
-- On Windows, GAP starts with setting up its current directory to your
-  `Documents` directory, i.e. `C:/Users/username/Documents`.
+- Файл `gap-intro.log` був створений в поточному каталозі.
+- У Linux та macOS це буде каталог, з якого ви запустили GAP у терміналі. Якщо ви викликали `cd` перед запуском GAP, то це буде ваш домашній каталог.
+- У Windows, поточним каталогом буде ваш `Documents`, тобто `C:/Users/username/Documents`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -340,13 +337,12 @@ SetHelpViewer("browser");
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## What if this does not work?
+## Що робити, коли це не працює?
 
-- It may happen that `SetHelpViewer("browser");` does not work on some systems
-- You can try to specify the browser explicitly, e.g. with `SetHelpViewer("firefox");`
-- See `?SetHelpViewer` in GAP for other possible arguments, depending on your operating
-  system and additional software available
-- If nothing helps, call `SetHelpViewer("screen");` to return to the default setting
+- Може статися, що `SetHelpViewer("browser");` не працює в деяких системах
+- Ви можете спробувати вказати браузер явно, наприклад за допомогою `SetHelpViewer("firefox");`
+- Дивіться `?SetHelpViewer` в GAP щодо інших можливих аргументів в залежності від вашої операційної системи та додаткового програмного забезпечення
+- Якщо нічого не допомагає, введіть `SetHelpViewer("screen");`, щоб повернутися до налаштувань за замовчуванням
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
