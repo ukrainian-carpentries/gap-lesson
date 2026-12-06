@@ -144,30 +144,23 @@ Alt( [ 1 .. 10 ] )
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Setting up the project directory
+## Створення каталогу проєкту
 
-1. Using the terminal or the graphical file explorer, in the `Documents`
-subdirectory in your home directory, create a new subdirectory called
-`avgord`. Thus, on Linux and macOS this should result in the equivalent
-of `/Users/username/Documents/avgord`, and on Windows the path should
-look like `C:/Users/username/Documents/avgord"`.
+1. За допомогою терміналу або графічного інтерфейсу користувача, у підкаталозі `Documents` у вашому домашньому каталозі створіть новий підкаталог, який називається `avgord`. Таким чином, у Linux та macOS це призведе до створення каталогу на кшталт `/Users/username/Documents/avgord`, а у Windows шлях до нього буде виглядати подібно `C:/Users/username/Documents/avgord`.
 
-2. In GAP, set your current directory to the newly created `avgord`:
+2. У GAP, встановіть поточний каталог на новостворений "avgord":
 
-- on Linux and macOS, call `ChangeDirectoryCurrent("/Users/username/Documents/avgord");`
-  (edit the path as necessary; remember to type the full path to your home
-  directory instead of `~`).
-- on Windows, call `ChangeDirectoryCurrent("C:/Users/username/Documents/avgord");`
-  (edit the path as necessary; remember to use `/` instead of `\`);
+- у Linux та macOS, виконайте команду `ChangeDirectoryCurrent("/Users/username/Documents/avgord");` (за потреби відредагуйте шлях; не забудьте ввести повний шлях до вашого домашнього каталогу замість `~`).
+- у Windows, викличте `ChangeDirectoryCurrent("C:/Users/username/Documents/avgord");`
+  (за потреби відредагуйте шлях; не забудьте використовувати `/` замість `\`);
 
-3. Verify that your current directory is set up properly in GAP: call `DirectoryCurrent();`
-  and check that the path in the output points to the `avgord` directory.
+3. Переконайтеся, що ваш поточний каталог налаштовано належним чином: викличте `DirectoryCurrent();` та перевірте, що виведений шлях вказує на каталог `avgord`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Next, using a text editor (for example, the one that you may have used for previous
-Software Carpentry lessons), create in the `avgord` directory a text file called `avgord.g` containing
-the following function code and comments (this is a good opportunity to try using comments!):
+Використовуючи текстовий редактор (наприклад, той, з яким ви, можливо, працювали на попередніх
+уроках Software Carpentry), створіть у каталозі `avgord` текстовий файл під назвою `avgord.g`, що містить
+наступний код функції та коментарі (хороший шанс звернути увагу на коментування коду):
 
 ```gap
 #####################################################################
@@ -210,10 +203,7 @@ Error, Variable: 'AvgOrdOfGroup' must have a value
 not in any function at line 2 of *stdin*
 ```
 
-Щоб ця функція була доступною, її потрібно спочатку завантажити за допомогою функції `Read`. Below
-we assume that the file is in the current directory, what we should have
-ensured previously calling `ChangeDirectoryCurrent`, so no full path to
-the file is needed.
+Щоб ця функція була доступною, її потрібно спочатку завантажити за допомогою функції `Read`. Нижче ми припускаємо, що файл `avgord.g` знаходиться в поточному каталозі (що ми забезпечили викликом `ChangeDirectoryCurrent`), тому шлях до нього не потрібно вказувати.
 
 ```gap
 Read("avgord.g");
