@@ -103,14 +103,14 @@ permalink: /guide/
 - Програмування на льоту (live coding) є кращим способом викладання того, як створити більшість функцій з цього уроку.
 
 1. Розв'язання задачі: `Sum(List(Filtered([1..2000], n -> not IsPrimePowerInt(n)),NrSmallGroups)); NrSmallGroups(1536); last2-last;`.
-   Крім `SmallGroup(105,1)` та `SmallGroup(357,1)`, іншою групою є `SmallGroup(1785,1)`.
+  Крім `SmallGroup(105,1)` та `SmallGroup(357,1)`, іншою групою є `SmallGroup(1785,1)`.
 
 ## [Атрибути та методи](../episodes/06-attributes.md)
 
 - Чому не варто оголошувати `Random` як атрибут?
 
 1. Ідеї для завдання: спробуйте `k:=1`, а потім `k:=k+1;n:=2^k;AvgOrdOfCollection(DihedralGroup(n));time;AvgOrdOfGroup(DihedralGroup(n));time;`.
-   Навіть для `k=20` перша функція займає приблизно 15 секунд, а друга – приблизно 115 секунд
-   на MacBook Pro.
+  Навіть для `k=20` перша функція займає приблизно 15 секунд, а друга – приблизно 115 секунд
+  на MacBook Pro.
 
 
